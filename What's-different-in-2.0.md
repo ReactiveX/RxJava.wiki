@@ -954,7 +954,7 @@ Flowable.just(1, 2, 3)
 
 If you need to perform cleanup on both regular termination or cancellation, consider the operator `using` instead.
 
-Alternatively, the `doFinally` operator (introduced in 2.0.1 and standardized via 2.1) calls an developer specified `Action` that gets executed after a source completed, failed with an error or got cancelled/disposed:
+Alternatively, the `doFinally` operator (introduced in 2.0.1 and standardized in 2.1) calls a developer specified `Action` that gets executed after a source completed, failed with an error or got cancelled/disposed:
 
 ```java
 Flowable.just(1, 2, 3)
