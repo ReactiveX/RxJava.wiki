@@ -855,7 +855,8 @@ Operators marked as `@Beta` or `@Experimental` in 1.x are promoted to standard.
 | `retry` | added `retry(Predicate)`, `retry(int, Predicate)` |
 | N/A | added `retryUntil(BooleanSupplier)` |
 | `retryWhen(Func1, Scheduler)` | dropped the overload, use `subscribeOn(Scheduler).retryWhen(Function)` instead |
-| N/A | added `sampleWith(Callable, BiFunction)` to scan in a Subscriber-individual manner |
+| `sample` | doesn't emit the very last item if the upstream completes within the period, added overloads with `emitLast` parameter |
+| N/A | added `scanWith(Callable, BiFunction)` to scan in a Subscriber-individual manner |
 | `single()` | **RC3** renamed to `singleElement` and returns `Maybe<T>` |
 | `single(Func1)` | dropped, use `filter(predicate).single()` |
 | `singleOrDefault(T)` | renamed to `single(T)` and **RC3** returns `Single<T>` |
@@ -868,6 +869,7 @@ Operators marked as `@Beta` or `@Experimental` in 1.x are promoted to standard.
 | `switchMapDelayError` | added overload with `prefetch` argument |
 | `takeLastBuffer` | dropped |
 | N/A | added `test()` (returns TestSubscriber subscribed to this) with overloads to fluently test |
+| `throttleLast` | doesn't emit the very last item if the upstream completes within the period, use `sample` with the `emitLast` parameter |
 | `timeout(Func0<Observable>, ...)` | signature changed to `timeout(Publisher, ...)` and dropped the function, use `defer(Callable<Publisher>>)` if necessary |
 | `toBlocking().y` | inlined as `blockingY()` operators, except `toFuture` |
 | `toCompletable` | **RC3** dropped, use `ignoreElements` |
