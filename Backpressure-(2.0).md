@@ -1,4 +1,4 @@
-*Originally contributed to [StackOverflow Documents](https://stackoverflow.com/documentation/rx-java/2341/backpressure) (going defunct) by @akarnokd, revised for version 2.x.*
+*Originally contributed to [StackOverflow Documents](https://stackoverflow.com/documentation/rx-java/2341/backpressure) (going defunct) by [@akarnokd](https://github.com/akarnokd), revised for version 2.x.*
 
 # Introduction
 
