@@ -6,6 +6,7 @@
 
 The classic case of the need for backpressure is when the producer is a hot source:
 
+```java
     PublishProcessor<Integer> source = PublishProcessor.create();
 
     source
@@ -17,6 +18,7 @@ The classic case of the need for backpressure is when the producer is a hot sour
     }
 
     Thread.sleep(10_000); 
+```
 
 In this example, the main thread will produce 1 million items to an end consumer which is processing it on a background thread. It is likely the `compute(int)` method takes some time but the overhead of the `Flowable` operator chain may also add to the time it takes to process items. However, the producing thread with the for loop can't know this and keeps `onNext`ing.
 
@@ -42,6 +44,7 @@ This negotiation is based on the computer science concept of co-routines (I call
 
 Expressing backpressure in end-consumers is rarely necessary (because they are synchronous in respect to their immediate upstream and backpressure naturally happens due to call-stack blocking), but it may be easier to understand the workings of it:
 
+```java
     Flowable.range(1, 1_000_000)
     .subscribe(new DisposableSubscriber<Integer>() {
         @Override
@@ -65,20 +68,24 @@ Expressing backpressure in end-consumers is rarely necessary (because they are s
             System.out.println("Done!");
         }
     });
+```
 
 Here the `onStart` implementation indicates `range` to produce its first value, which is then received in `onNext`. Once the `compute(int)` finishes, the another value is then requested from `range`. In a naive implementation of `range`, such call would recursively call `onNext`, leading to `StackOverflowError` which is of course undesirable. 
 
 To prevent this, operators use so-called trampolining logic that prevents such reentrant calls. In `range`'s terms, it will remember that there was a `request(1)` call while it called `onNext()` and once `onNext()` returns, it will make another round and call `onNext()` with the next integer value. Therefore, if the two are swapped, the example still works the same:
 
+```java
     @Override
     public void onNext(Integer v) {
         request(1);
 
         compute(v);
     }
+```
 
 However, this is not true for `onStart`. Although the `Flowable` infrastructure guarantees it will be called at most once on each `Subscriber`, the call to `request(1)` may trigger the emission of an element right away. If one has initialization logic after the call to `request(1)` which is needed by `onNext`, you may end up with exceptions:
 
+```java
     Flowable.range(1, 1_000_000)
     .subscribe(new DisposableSubscriber<Integer>() {
 
@@ -100,6 +107,7 @@ However, this is not true for `onStart`. Although the `Flowable` infrastructure 
 
         // ... rest is the same
     });
+```
 
 In this synchronous case, a `NullPointerException` will be thrown immediately while still executing `onStart`. A more subtle bug happens if the call to `request(1)` triggers an asynchronous call to `onNext` on some other thread and reading `name` in `onNext` races writing it in `onStart` post `request`.
 
@@ -117,6 +125,7 @@ Sometimes such overflows happen due to bursty sources. Suddenly, the user taps t
 
 Most backpressure-sensitive operators in the recent versions of RxJava now allow programmers to specify the size of their internal buffers. The relevant parameters are usually called `bufferSize`, `prefetch` or `capacityHint`. Given the overflowing example in the introduction, we can just increase the buffer size of `observeOn` to have enough room for all values.
 
+```java
     PublishProcessor<Integer> source = PublishProcessor.create();
 
     source.observeOn(Schedulers.computation(), 1024 * 1024)
@@ -125,6 +134,7 @@ Most backpressure-sensitive operators in the recent versions of RxJava now allow
     for (int i = 0; i < 1_000_000; i++) {
         source.onNext(i);
     }
+```
 
 Note however that generally, this may be only a temporary fix as the overflow can still happen if the source overproduces the predicted buffer size. In this case, one can use one of the following operators.
 
@@ -132,6 +142,7 @@ Note however that generally, this may be only a temporary fix as the overflow ca
 
 In case the source data can be processed more efficiently in batch, one can reduce the likelihood of `MissingBackpressureException` by using one of the standard batching operators (by size and/or by time).
 
+```
     PublishProcessor<Integer> source = PublishProcessor.create();
 
     source
@@ -144,9 +155,11 @@ In case the source data can be processed more efficiently in batch, one can redu
     for (int i = 0; i < 1_000_000; i++) {
         source.onNext(i);
     }
+```
 
 If some of the values can be safely ignored, one can use the sampling (with time or another `Flowable`) and throttling operators (`throttleFirst`, `throttleLast`, `throttleWithTimeout`).
 
+```java
     PublishProcessor<Integer> source = PublishProcessor.create();
 
     source
@@ -157,6 +170,7 @@ If some of the values can be safely ignored, one can use the sampling (with time
     for (int i = 0; i < 1_000_000; i++) {
         source.onNext(i);
     }
+```
 
 Note hovewer that these operators only reduce the rate of value reception by the downstream and thus they may still lead to `MissingBackpressureException`.
 
@@ -164,10 +178,12 @@ Note hovewer that these operators only reduce the rate of value reception by the
 
 This operator in its parameterless form reintroduces an unbounded buffer between the upstream source and the downstream operator. Being unbounded means as long as the JVM doesn't run out of memory, it can handle almost any amount coming from a bursty source.
 
+```java
      Flowable.range(1, 1_000_000)
                .onBackpressureBuffer()
                .observeOn(Schedulers.computation(), 8)
                .subscribe(e -> { }, Throwable::printStackTrace);
+```
 
 In this example, the `observeOn` goes with a very low buffer size yet there is no `MissingBackpressureException` as `onBackpressureBuffer` soaks up all the 1 million values and hands over small batches of it to `observeOn`.
 
@@ -179,10 +195,12 @@ There are 4 additional overloads of `onBackpressureBuffer`
 
 This is a bounded version that signals `BufferOverflowError`in case its buffer reaches the given capacity.
 
+```java
     Flowable.range(1, 1_000_000)
               .onBackpressureBuffer(16)
               .observeOn(Schedulers.computation())
               .subscribe(e -> { }, Throwable::printStackTrace);
+```
 
 The relevance of this operator is decreasing as more and more operators now allow setting their buffer sizes. For the rest, this gives an opportunity to "extend their internal buffer" by having a larger number with `onBackpressureBuffer` than their default.
 
@@ -199,13 +217,13 @@ This overload is actually more useful as it let's one define what to do in case 
   - `ON_OVERFLOW_DROP_LATEST` : if an overflow would happen, the current value will be simply ignored and only the old values will be delivered once the downstream requests.
   - `ON_OVERFLOW_DROP_OLDEST` : drops the oldest element in the buffer and adds the current value to it.
 
-
+```java
     Flowable.range(1, 1_000_000)
               .onBackpressureBuffer(16, () -> { },
                   BufferOverflowStrategy.ON_OVERFLOW_DROP_OLDEST)
               .observeOn(Schedulers.computation())
               .subscribe(e -> { }, Throwable::printStackTrace);
-
+```
 
 Note that the last two strategies cause discontinuity in the stream as they drop out elements. In addition, they won't signal `BufferOverflowException`.
 
@@ -215,18 +233,22 @@ Whenever the downstream is not ready to receive values, this operator will drop 
 
 This operator is useful when one can safely ignore values from a source (such as mouse moves or current GPS location signals) as there will be more up-to-date values later on.
 
+```java
      component.mouseMoves()
      .onBackpressureDrop()
      .observeOn(Schedulers.computation(), 1)
      .subscribe(event -> compute(event.x, event.y));
+```
 
 It may be useful in conjunction with the source operator `interval()`. For example, if one wants to perform some periodic background task but each iteration may last longer than the period, it is safe to drop the excess interval notification as there will be more later on:
 
+```java
      Flowable.interval(1, TimeUnit.MINUTES)
      .onBackpressureDrop()
      .observeOn(Schedulers.io())
      .doOnNext(e -> networkCall.doStuff())
      .subscribe(v -> { }, Throwable::printStackTrace);
+```
 
 There exist one overload of this operator: `onBackpressureDrop(Action1<? super T> onDrop)`  where the (shared) action is called with the value being dropped. This variant allows cleaning up the values themselves (e.g., releasing associated resources).
 
@@ -238,10 +260,12 @@ Unlike `onBackpressureDrop` there is always a value available for consumption if
 
 For example, if the user clicks a lot on the screen, we'd still want to react to its latest input.
 
+```java
     component.mouseClicks()
     .onBackpressureLatest()
     .observeOn(Schedulers.computation())
     .subscribe(event -> compute(event.x, event.y), Throwable::printStackTrace);
+```
 
 The use of `onBackpressureDrop` in this case would lead to a situation where the very last click gets dropped and leaves the user wondering why the business logic wasn't executed. 
 
@@ -253,6 +277,7 @@ Creating backpressured data sources is the relatively easier task when dealing w
 
 The most basic backpressure aware source is created via `just`:
 
+```java
     Flowable.just(1).subscribe(new DisposableSubscriber<Integer>() {
         @Override
         public void onStart() {
@@ -266,11 +291,13 @@ The most basic backpressure aware source is created via `just`:
        
         // the rest is omitted for brevity
     }
+```
 
 Since we explicitly don't request in `onStart`, this will not print anything. `just` is great when there is a constant value we'd like to jump-start a sequence.
 
 Unfortunately, `just` is often mistaken for a way to compute something dynamically to be consumed by `Subscriber`s:
 
+```java
     int counter;
 
     int computeValue() {
@@ -281,12 +308,15 @@ Unfortunately, `just` is often mistaken for a way to compute something dynamical
 
     o.subscribe(System.out:println);
     o.subscribe(System.out:println);
+```
 
 Surprising to some, this prints 1 twice instead of printing 1 and 2 respectively. If the call is rewritten, it becomes obvious why it works so:
 
+```java
     int temp = computeValue();
 
     Flowable<Integer> o = Flowable.just(temp);
+```
 
 The `computeValue` is called as part of the main routine and not in response to the subscribers subscribing.
 
@@ -294,11 +324,15 @@ The `computeValue` is called as part of the main routine and not in response to 
 
 What people actually need is the method `fromCallable`:
 
+```java
     Flowable<Integer> o = Flowable.fromCallable(() -> computeValue());
+```
 
 Here the `computeValue` is executed only when a subscriber subscribes and for each of them, printing the expected 1 and 2. Naturally, `fromCallable` also properly supports backpressure and won't emit the computed value unless requested. Note however that the computation does happen anyway. In case the computation itself should be delayed until the downstream actually requests, we can use `just` with `map`:
 
+```java
     Flowable.just("This doesn't matter").map(ignored -> computeValue())...
+```
 
 `just` won't emit its constant value until requested when it is mapped to the result of the `computeValue`, still called for each subscriber individually.
 
@@ -306,7 +340,9 @@ Here the `computeValue` is executed only when a subscriber subscribes and for ea
 
 If the data is already available as an array of objects, a list of objects or any `Iterable` source, the respective `from` overloads will handle the backpressure and emission of such sources:
 
+```java
      Flowable.fromArray(1, 2, 3, 4, 5).subscribe(System.out::println);
+```
 
 For convenience (and avoiding warnings about generic array creation) there are 2 to 10 argument overloads to `just` that internally delegate to `from`.
 
@@ -314,6 +350,7 @@ The `fromIterable` also gives an interesting opportunity. Many value generation 
 
 Writing such state machines as `Iterable`s is somewhat complicated (but still easier than writing an `Flowable` for consuming it) and unlike C#, Java doesn't have any support from the compiler to build such state machines by simply writing classically looking code (with `yield return` and `yield break`). Some libraries offer some help, such as Google Guava's `AbstractIterable` and IxJava's `Ix.generate()` and `Ix.forloop()`. These are by themselves worthy of a full series so let's see some very basic `Iterable` source that repeats some constant value indefinitely:
 
+```java
     Iterable<Integer> iterable = () -> new Iterator<Integer>() {
         @Override
         public boolean hasNext() {
@@ -327,6 +364,7 @@ Writing such state machines as `Iterable`s is somewhat complicated (but still ea
     };
 
     Flowable.fromIterable(iterable).take(5).subscribe(System.out::println);
+```
 
 If we'd consume the `iterator` via classic for-loop, that would result in an infinite loop. Since we build an `Flowable` out of it, we can express our will to consume only the first 5 of it and then stop requesting anything. This is the true power of lazily evaluating and computing inside `Flowable`s.
 
@@ -334,8 +372,9 @@ If we'd consume the `iterator` via classic for-loop, that would result in an inf
 
 Sometimes, the data source to be converted into the reactive world itself is synchronous (blocking) and pull-like, that is, we have to call some `get` or `read` method to get the next piece of data. One could, of course, turn that into an `Iterable` but when such sources are associated with resources, we may leak those resources if the downstream unsubscribes the sequence before it would end.
 
-To handle such cases, RxJava has the `generate` factory method. 
+To handle such cases, RxJava has the `generate` factory method family. 
 
+```java
      Flowable<Integer> o = Flowable.generate(
          () -> new FileInputStream("data.bin"),
          (inputstream, output) -> {
@@ -359,6 +398,7 @@ To handle such cases, RxJava has the `generate` factory method.
              }
          } 
     );
+```
 
 Generally, `generate` uses 3 callbacks. 
 
@@ -372,6 +412,7 @@ Unfortunately, many method calls across the JVM and other libraries throw checke
 
 Of course, we can imitate other typical sources, such as an unbounded range with it:
 
+```java
     Flowable.generate(
          () -> 0,
          (current, output) -> {
@@ -380,6 +421,7 @@ Of course, we can imitate other typical sources, such as an unbounded range with
          },
          e -> { }
     );
+```
 
 In this setup, the `current` starts out with `0` and next time the lambda is invoked, the parameter `current` now holds `1`.
 
@@ -398,6 +440,7 @@ Note that it currently doesn't support additional parameters to those backpressu
 
 The first typical case for its use when one wants to interact with a push-based source, such as GUI events. Those APIs feature some form of `addListener`/`removeListener` calls that one can utilize:
 
+```java
     Flowable.create(emitter -> {
         ActionListener al = e -> {
             emitter.onNext(e);
@@ -409,11 +452,13 @@ The first typical case for its use when one wants to interact with a push-based 
             button.removeListener(al));
 
     }, BackpressureStrategy.BUFFER);
+```
 
 The `Emitter` is relatively straightforward to use; one can call `onNext`, `onError` and `onComplete` on it and the operator handles backpressure and unsubscription management on its own. In addition, if the wrapped API supports cancellation (such as the listener removal in the example), one can use the `setCancellation` (or `setSubscription` for `Subscription`-like resources) to register a cancellation callback that gets invoked when the downstream unsubscribes or the `onError`/`onComplete` is called on the provided `Emitter`instance.
 
 These methods allow only a single resource to be associated with the emitter at a time and setting a new one unsubscribes the old one automatically. If one has to handle multiple resources, create a `CompositeSubscription`, associate it with the emitter and then add further resources to the `CompositeSubscription` itself:
 
+```java
     Flowable.create(emitter -> {
         CompositeSubscription cs = new CompositeSubscription();
 
@@ -432,10 +477,11 @@ These methods allow only a single resource to be associated with the emitter at 
         emitter.setSubscription(cs);
 
     }, BackpressureMode.BUFFER);
-
+```
 
 The second scenario usually involves some asynchronous, callback-based API that has to be converted into an `Flowable`.
 
+```java
     Flowable.create(emitter -> {
         
         someAPI.remoteCall(new Callback<Data>() {
@@ -452,5 +498,6 @@ The second scenario usually involves some asynchronous, callback-based API that 
         });
 
     }, BackpressureMode.LATEST);
+```
 
 In this case, the delegation works the same way. Unfortunately, usually, these classical callback-style APIs don't support cancellation, but if they do, one can setup their cancellation just like in the previoius examples (with perhaps a more involved way though). Note the use of the `LATEST` backpressure mode; if we know there will be only a single value, we don't need the `BUFFER` strategy as it allocates a default 128 element long buffer (that grows as necessary) that is never going to be fully utilized.
