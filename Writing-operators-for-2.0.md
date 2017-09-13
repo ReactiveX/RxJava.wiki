@@ -1423,7 +1423,6 @@ public final class MyOperator implements FlowableOperator<Integer, Integer> {
 
         Subscription s;
 
-        @Override
         public Op(Subscriber<? super Integer> child) {
             this.child = child;
         }
@@ -1431,22 +1430,22 @@ public final class MyOperator implements FlowableOperator<Integer, Integer> {
         @Override
         pubic void onSubscribe(Subscription s) {
             this.s = s;
-            actual.onSubscribe(this);
+            child.onSubscribe(this);
         }
 
         @Override
         public void onNext(Integer v) {
-            actual.onNext(v * v);
+            child.onNext(v * v);
         }
 
         @Override
         public void onError(Throwable e) {
-            actual.onError(e);
+            child.onError(e);
         }
 
         @Override
         public void onComplete() {
-            actual.onComplete();
+            child.onComplete();
         }
 
         @Override
