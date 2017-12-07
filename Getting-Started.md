@@ -74,7 +74,7 @@ repositories {
 }
 
 dependencies {
-    compile 'io.reactivex:rxjava:1.1.y-SNAPSHOT'
+    compile 'io.reactivex:rxjava:1.3.y-SNAPSHOT'
 }
 ```
 
