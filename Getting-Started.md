@@ -8,24 +8,26 @@ Example for Maven:
 <dependency>
     <groupId>io.reactivex</groupId>
     <artifactId>rxjava</artifactId>
-    <version>1.1.6</version>
+    <version>1.3.4</version>
 </dependency>
 ```
 and for Ivy:
 
 ```xml
-<dependency org="io.reactivex" name="rxjava" rev="1.1.6" />
+<dependency org="io.reactivex" name="rxjava" rev="1.3.4" />
 ```
 
 and for SBT:
 
 ```scala
-libraryDependencies += "com.netflix.rxjava" % "rxjava-scala" % "0.26.2"
+libraryDependencies += "io.reactivex" %% "rxscala" % "0.26.5"
+
+libraryDependencies += "io.reactivex" % "rxjava" % "1.3.4"
 ```
 
 and for Gradle:
 ```groovy
-compile 'io.reactivex:rxjava:1.1.6'
+compile 'io.reactivex:rxjava:1.3.4'
 ```
 
 If you need to download the jars instead of using a build system, create a Maven `pom` file like this with the desired version:
@@ -45,7 +47,7 @@ If you need to download the jars instead of using a build system, create a Maven
 		<dependency>
 			<groupId>io.reactivex</groupId>
 			<artifactId>rxjava</artifactId>
-			<version>1.1.6</version>
+			<version>1.3.4</version>
 			<scope/>
 		</dependency>
 	</dependencies>
@@ -72,7 +74,7 @@ repositories {
 }
 
 dependencies {
-    compile 'io.reactivex:rxjava:1.1.y-SNAPSHOT'
+    compile 'io.reactivex:rxjava:1.3.y-SNAPSHOT'
 }
 ```
 
