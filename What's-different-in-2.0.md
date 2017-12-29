@@ -881,8 +881,7 @@ Operators marked as `@Beta` or `@Experimental` in 1.x are promoted to standard.
 | N/A | added `toObservable` |
 | `toSingle` | **RC3** dropped, use `single(T)` |
 | `toSortedList` | **RC3** returns `Single<List<T>>` |
-| `unsafeSubscribe` | Removed as the Reactive Streams specification mandates the `onXXX` methods don't crash and therefore the default is to not have a safety net in `subscribe`. The new `safeSubscribe` method was introduced to explicitly
-add the safety wrapper around a consumer type. | 
+| `unsafeSubscribe` | Removed as the Reactive Streams specification mandates the `onXXX` methods don't crash and therefore the default is to not have a safety net in `subscribe`. The new `safeSubscribe` method was introduced to explicitly add the safety wrapper around a consumer type. | 
 | `withLatestFrom` | 5-9 source overloads dropped |
 | `zipWith` | added overloads with `prefetch` and `delayErrors` options |
 
