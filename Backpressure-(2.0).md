@@ -379,11 +379,11 @@ To handle such cases, RxJava has the `generate` factory method family.
          () -> new FileInputStream("data.bin"),
          (inputstream, output) -> {
              try {
-                 int byte = inputstream.read();
-                 if (byte < 0) {
+                 int abyte = inputstream.read();
+                 if (abyte < 0) {
                      output.onComplete();
                  } else {
-                     output.onNext(byte);
+                     output.onNext(abyte);
                  }
              } catch (IOException ex) {
                  output.onError(ex);
