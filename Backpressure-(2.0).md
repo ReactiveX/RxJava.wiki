@@ -394,7 +394,7 @@ To handle such cases, RxJava has the `generate` factory method family.
              try {
                  inputstream.close();
              } catch (IOException ex) {
-                 RxJavaHooks.onError(ex);
+                 RxJavaPlugins.onError(ex);
              }
          } 
     );
