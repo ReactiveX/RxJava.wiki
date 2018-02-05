@@ -4,7 +4,7 @@ Plugins allow you to modify the default behavior of RxJava in several respects:
 * by registering a handler for extraordinary errors that RxJava may encounter
 * by registering functions that can take note of the occurrence of several regular RxJava activities
 
-As of 1.1.6 the regular `RxJavaPlugins` and the other hook classes have been deprecated in favor of `RxJavaHooks`.
+As of 1.1.7 the regular `RxJavaPlugins` and the other hook classes have been deprecated in favor of `RxJavaHooks`.
 
 # RxJavaHooks
 
