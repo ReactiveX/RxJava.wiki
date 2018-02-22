@@ -603,7 +603,7 @@ Therefore, if an operator is not guaranteed to relay an upstream item to downstr
 This may sound a bit complicated, but perhaps a demonstration of a `filter` operator can help:
 
 ```java
-final class FilterOddSubscriberimplements FlowableSubscriber<Integer>, Subscription {
+final class FilterOddSubscriber implements FlowableSubscriber<Integer>, Subscription {
     
     final Subscriber<? super Integer> downstream;
     
