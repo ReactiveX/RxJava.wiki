@@ -16,6 +16,8 @@
     - [Fast-path queue-drain](#fast-path-queue-drain)
     - [FlowableSubscriber](#flowablesubscriber)
   - [Backpressure and cancellation](#backpressure-and-cancellation)
+    - [Replenishing](#replenishing)
+    - [Stable prefetching](#stable-prefetching)
     - [Single-valued results](#single-valued-results)
     - [Single-element post-complete](#single-element-post-complete)
     - [Multi-element post-complete](#multi-element-post-complete)
@@ -590,7 +592,60 @@ The other base reactive consumers, `Observer`, `SingleObserver`, `MaybeObserver`
 
 Backpressure (or flow control) in Reactive-Streams is the means to tell the upstream how many elements to produce or to tell it to stop producing elements altogether. Unlike the name suggest, there is no physical pressure preventing the upstream from calling `onNext` but the protocol to honor the request amount.
 
-In the previous section, we saw primitives to deal with request accounting and delayed `Subscriptions`, but often, operators have to react to request amount changes as well. This comes up when the operator has to decouple the downstream request amount from the amount it requests from upstream, such as `observeOn`.
+## Replenishing
+
+When dealing with basic transformations in a flow, there are often cases when the number of items the upstream sends should be different what the downstream receives. Some operators may want to filter out certain items, others would batch up items before sending one item to the downstream.
+
+However, when an item is not forwarded by an operator, the downstream has no way of knowing its `request(1)` triggered an item generation that got dropped/buffered. Therefore, it can't know to (nor should it) repeat `request(1)` to "nudge" the source somewhere more upstream to try producing another item which now hopefully will result in an item being received by the downstream. Unlike, say the ACK-NACK based protocols, the requesting specified by the Reactive Streams are to be treated as cumulative. In the previous example, an impatient downstream would have 2 outstanding requests.
+
+Therefore, if an operator is not guaranteed to relay an upstream item to downstream, and thus keeping a 1:1 ratio, it has the duty to keep requesting items from the upstream until said operator ends up in a position to supply an item to the downstream.
+
+This may sound a bit complicated, but perhaps a demonstration of a `filter` operator can help:
+
+```java
+final class FilterOddSubscriberimplements FlowableSubscriber<Integer>, Subscription {
+    
+    final Subscriber<? super Integer> downstream;
+    
+    Subscription upstream;
+
+    // ...
+
+    @Override
+    public void onSubscribe(Subscription s) {
+        if (upstream != null) {
+            s.cancel();
+        } else {
+            upstream = s;
+            downstream.onSubscribe(this);
+        }
+    }
+
+    @Override
+    public void onNext(Integer item) {
+        if (item % 2 != 0) {
+           downstream.onNext(item);
+        } else {
+           upstream.request(1);
+        }
+    }
+     
+    @Override
+    public void request(long n) {
+        upstream.request(n);
+    }
+
+    // the rest omitted for brevity
+}
+```
+
+In such operators, thee downstream's `request` calls are forwarded to the upstream as is, and for `n` times (at most, unless completed) the `onNext` will be invoked. In this operator, we look for the odd numbers of the flow. If we find one, the downstream will be notified. If the incoming item is even, we won't forward it to the downstream. However, the downstream is still expecting at least 1 item, but since the upstream and downstream practically talk to each other directly, the upstream considers its duty to generate items fulfilled. This misalignment is then resolved by requesting 1 more item from the upstream for the previous ignored item. If more items arrive that get ignored, more will be requested as replenishment.
+
+Given that backpressure involves some overhead in the form of one or more atomic operations, requesting one by one could add a lot of overhead if the number of items filtered out is significantly more than those that passed through. If necessary, this situation can be either solved by [decoupling the upstream and downstream's request management](#stable-prefetching) or using an RxJava-specific type and protocol extension in the form of [ConditionalSubscriber](#conditionalsubscriber)s.
+
+## Stable prefetching
+
+In a previous section, we saw primitives to deal with request accounting and delayed `Subscriptions`, but often, operators have to react to request amount changes as well. This comes up when the operator has to decouple the downstream request amount from the amount it requests from upstream, such as `observeOn`.
 
 Such logic can get quite complicated in operators but one of the simplest manifestation can be the `rebatchRequest` operator that combines request management with serialization to ensure that upstream is requested with a predictable pattern no matter how the downstream requested (less, more or even unbounded):
 
