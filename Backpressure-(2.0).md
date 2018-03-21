@@ -204,11 +204,11 @@ This is a bounded version that signals `BufferOverflowError`in case its buffer r
 
 The relevance of this operator is decreasing as more and more operators now allow setting their buffer sizes. For the rest, this gives an opportunity to "extend their internal buffer" by having a larger number with `onBackpressureBuffer` than their default.
 
-### onBackpressureBuffer(int capacity, Action0 onOverflow)
+### onBackpressureBuffer(int capacity, Action onOverflow)
 
 This overload calls a (shared) action in case an overflow happens. Its usefulness is rather limited as there is no other information provided about the overflow than the current call stack.
 
-### onBackpressureBuffer(int capacity, Action0 onOverflow, BackpressureOverflow.Strategy strategy)
+### onBackpressureBuffer(int capacity, Action onOverflow, BackpressureOverflowStrategy strategy)
 
 This overload is actually more useful as it let's one define what to do in case the capacity has been reached. The `BackpressureOverflow.Strategy` is an interface actually but the class `BackpressureOverflow` offers 4 static fields with implementations of it representing typical actions:
 
@@ -250,7 +250,7 @@ It may be useful in conjunction with the source operator `interval()`. For examp
      .subscribe(v -> { }, Throwable::printStackTrace);
 ```
 
-There exist one overload of this operator: `onBackpressureDrop(Action1<? super T> onDrop)`  where the (shared) action is called with the value being dropped. This variant allows cleaning up the values themselves (e.g., releasing associated resources).
+There exist one overload of this operator: `onBackpressureDrop(Consumer<? super T> onDrop)`  where the (shared) action is called with the value being dropped. This variant allows cleaning up the values themselves (e.g., releasing associated resources).
 
 ## onBackpressureLatest()
 
