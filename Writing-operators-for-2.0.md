@@ -231,8 +231,6 @@ Often though, such call to `onSubscribe` may happen later than the respective `c
 
 The solution is **deferred cancellation** and **deferred requesting** in general.
 
-(Note that some other reactive libraries, such as RxJS, mainly don't want to adopt the Reactive-Streams style of architecture because they don't seem to comprehend how to deal with this kind of "Subscription comes later but I need to cancel now" situation.)
-
 ### Deferred cancellation
 
 This approach affects all 5 reactive types and works the same way for everyone. First, have an `AtomicReference` that will hold the respective connection type (or any other type whose method call has to happen later). Two methods are needed handling the `AtomicReference` class, one that sets the actual instance and one that calls the `cancel`/`dispose` method on it.
