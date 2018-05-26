@@ -1,2 +1,2 @@
-**A Netflix Original Production**  
-[Tech Blog](http://techblog.netflix.com) | [Twitter @NetflixOSS](https://twitter.com/#!/NetflixOSS) | [Twitter @RxJava](https://twitter.com/#!/RxJava) | [Jobs](http://jobs.netflix.com)
+**Copyright (c) 2016-present, RxJava Contributors.**  
+[Twitter @RxJava](https://twitter.com/#!/RxJava) | [Gitter @RxJava](https://gitter.im/ReactiveX/RxJava)
