@@ -28,4 +28,5 @@
   * [another explanation](https://github.com/ReactiveX/RxJava/wiki/Backpressure)
 * [JavaDoc](http://reactivex.io/RxJava/2.x/javadoc)
 * [Coming from RxJava 1](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0)
+* [Coming from RxJava 2](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-3.0)
 * [Additional Reading](https://github.com/ReactiveX/RxJava/wiki/Additional-Reading)
