@@ -21,6 +21,7 @@
   * [Transformation](https://github.com/ReactiveX/RxJava/wiki/Transforming-Observables)
   * [Utility](https://github.com/ReactiveX/RxJava/wiki/Observable-Utility-Operators)
   * [Notable 3rd party Operators (Alphabetical List)](https://github.com/ReactiveX/RxJava/wiki/Alphabetical-List-of-3rd-party-Operators)
+  * [Operator matrix](https://github.com/ReactiveX/RxJava/wiki/Operator-Matrix)
 * [Plugins](https://github.com/ReactiveX/RxJava/wiki/Plugins)
 * [How to Contribute](https://github.com/ReactiveX/RxJava/wiki/How-to-Contribute)
 * [Writing operators](https://github.com/ReactiveX/RxJava/wiki/Writing-operators-for-2.0)
@@ -28,5 +29,4 @@
   * [another explanation](https://github.com/ReactiveX/RxJava/wiki/Backpressure)
 * [JavaDoc](http://reactivex.io/RxJava/2.x/javadoc)
 * [Coming from RxJava 1](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0)
-* [Coming from RxJava 2](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-3.0)
 * [Additional Reading](https://github.com/ReactiveX/RxJava/wiki/Additional-Reading)
