@@ -12,6 +12,7 @@
   - [MulticastProcessor.offer fusion-check](#multicastprocessoroffer-fusion-check)
   - [Group abandonment in groupBy](#group-abandonment-in-groupby)
   - [Backpressure in groupBy](#backpressure-in-groupby)
+  - [Window abandonment in window](#window-abandonment-in-window)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -155,7 +156,7 @@ Fixing this in a 2.x patch would have caused too much trouble, therefore, the fi
 ### undeliverable-example
 
 ```java
-RxJavaPlugins.setOnErrorHandler(error -> System.out.println(error));
+RxJavaPlugins.setErrorHandler(error -> System.out.println(error));
 
 PublishProcessor<Integer> main = PublishProcessor.create();
 PublishProcessor<Integer> inner = PublishProcessor.create();
@@ -387,6 +388,40 @@ Increasing the concurrency level to the right amount (or `Integer.MAX_VALUE` if 
 ```
 
 :information_source: **Further references:** Issue [#6641](https://github.com/ReactiveX/RxJava/pull/6641), PR [#6740](https://github.com/ReactiveX/RxJava/pull/6740)
+
+## Window abandonment in window
+
+Similar to [groupBy](#group-abandonment-in-groupby), the `window` operator emits inner reactive sequences that should still keep receiving items when the outer sequence is cancelled (i.e., working with only a limited set of windows). Similarly, when all window consumers cancel, the original source should be cancelled as well.
+
+However, in 2.x, there is nothing forcing the consumption of the inner sources and thus windows may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
+
+With 3.x, the behavior of all `window` operators has been changed so that when it emits a group, the downstream has to subscribe to it synchronously. Otherwise, the window is considered "abandoned" and terminated. This way, abandoned windows won't prevent the cancellation of the original source. If a late consumer still subscribes to the window, the item that triggered the window creation *may be* still available.
+
+Synchronous subscription means the following flow setups **will cause abandonment**:
+
+```java
+// observeOn creates a time gap between window emission
+// and subscription
+source.window(10, 5)
+.observeOn(Schedulers.computation())
+.flatMap(g -> g)
+
+// subscribeOn creates a time gap too
+source.window(1, TimeUnit.SECONDS)
+.flatMap(g -> g.subscribeOn(Schedulers.computation()))
+```
+
+Since the windows are essentially hot sources, one should use `observeOn` to move the processing of the items safely to another thread anyway:
+
+```java
+source.window(1, TimeUnit.SECONDS)
+.flatMap(g -> 
+    g.observeOn(Schedulers.computation())
+    .map(v -> v + 1)
+)
+```
+
+:information_source: **Further references:** PR [#6758](https://github.com/ReactiveX/RxJava/pull/6758), PR [#6761](https://github.com/ReactiveX/RxJava/pull/6761), PR [#6762](https://github.com/ReactiveX/RxJava/pull/6762)
 
 # API changes
 
