@@ -88,6 +88,24 @@ However, some features won't be supported:
 - `java.time.Duration`: would add a lot of overloads; can always be decomposed into the `time` + `unit` manually.
 - `java.util.function`: these can't throw `Throwable`s, overloads would create bloat and/or ambiguity
 
+Consequently, one has to change the project's compilation target settings to Java 8:
+
+```groovy
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+```
+
+or
+
+```groovy
+android {
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+```
+
 <a name="#desugar"><a href="#desugar">⚠️</a> **Note on the internal Java 8 support**
 
 Due to the state of the Android Desugar tooling, as of writing this page, internals of pre-existing, non Java 8-related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
