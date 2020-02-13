@@ -1218,6 +1218,25 @@ sources.toList().flatMapObservable(list -> Observable.zip(list, zipper));
 
 :information_source: **Further references:** PR [#6638](https://github.com/ReactiveX/RxJava/pull/6638)
 
+### fromFuture with scheduler
+
+These were just convenience overloads for `fromFuture().subscribeOn()` all across. Apply `subscribeOn` explicitly from now on.
+
+```java
+Flowable.fromFuture(future).subscribeOn(Schedulers.io());
+
+Flowable.fromFuture(future, 5, TimeUnit.SECONDS)
+    .subscribeOn(Schedulers.io());
+```
+
+:information_source: **Further references:** Issue [#6811](https://github.com/ReactiveX/RxJava/issues/6811), PR [#6814](https://github.com/ReactiveX/RxJava/pull/6814)
+
+### Observable.concatMapIterable with buffer parameter
+
+This overload had no effect because there is no buffering happening inside the operator (unlike in the `Flowable` variant). Use the `Observable.concatMapIterable(Function)` overload instead.
+
+:information_source: **Further references:** Issue [#6828](https://github.com/ReactiveX/RxJava/issues/6828), PR [#6837](https://github.com/ReactiveX/RxJava/pull/6837)
+
 # Miscellaneous
 
 ## Changelog of the individual release candidates
