@@ -1191,6 +1191,34 @@ toMap | toMultimap |
 
 :information_source: **Further references:**  PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511)
 
+### Maybe.defaultIfEmpty
+
+Corrected the return type to `Single` as now it is guaranteed to have a success item or an error.
+
+- [`defaultIfEmpty(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#defaultIfEmpty-T-)
+
+:information_source: **Further references:**  PR [#6511](https://github.com/ReactiveX/RxJava/pull/6517)
+
+### concatMapDelayError parameter order
+
+Change the order of the `tillTheEnd` argument in `concatMapDelayError` and `concatMapEagerDelayError` to be consistent with other operators taking a boolean parameter before `prefetch`/`maxConcurrency`.
+
+- [`Flowable.concatMapDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-)
+- [`Flowable.concatMapEagerDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapEagerDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-int-)
+- [`Observable.concatMapDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMapDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-)
+- [`Observable.concatMapEagerDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMapEagerDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-int-)
+
+:information_source: **Further references:** Issue [#6610](https://github.com/ReactiveX/RxJava/pull/6610), PR [#6638](https://github.com/ReactiveX/RxJava/pull/6638)
+
+### Flowable.buffer with boundary source
+
+The signature was wrongly declared with a `Flowable` instead of a more general `Publisher`.
+
+- [`buffer(Publisher, Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#buffer-org.reactivestreams.Publisher-io.reactivex.rxjava3.functions.Function-)
+- [`buffer(Publisher, Function, Supplier)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#buffer-org.reactivestreams.Publisher-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.Supplier-)
+
+:information_source: **Further references:** PR [#6858](https://github.com/ReactiveX/RxJava/pull/6858)
+
 ## API removals
 
 ### getValues (hot sources)
