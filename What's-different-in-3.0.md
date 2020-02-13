@@ -6,6 +6,7 @@
   - [Package structure](#package-structure)
 - [Behavior changes](#behavior-changes)
   - [Connectable source reset](#connectable-source-reset)
+  - [Flowable.publish pause](#flowable-publish-pause)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -180,6 +181,28 @@ connectable.connect();
 ```
 
 :information_source: **Further references:** Issue [#5628](https://github.com/ReactiveX/RxJava/issues/5628), PR [#6519](https://github.com/ReactiveX/RxJava/pull/6519)
+
+## Flowable.publish pause
+
+The implementation of `Flowable.publish` hosts an internal queue to support backpressure from its downstream. In 2.x, this queue, and consequently the upstream source, was slowly draining on its own if all of the resulting `ConnectableFlowable`'s consumers have cancelled. This caused unexpected item loss when the lack of consumers was only temporary.
+
+With 3.x, the implementation pauses and items already in the internal queue will be immediately available to consumers subscribing a bit later.
+
+### publish-pause example
+
+```java
+ConnectableFlowable<Integer> connectable = Flowable.range(1, 200).publish();
+
+connectable.connect();
+
+// the first consumer takes only 50 items and cancels
+connectable.take(50).test().assertValueCount(50);
+
+// with 3.x, the remaining items will be still available
+connectable.test().assertValueCount(150);
+```
+
+:information_source: **Further references:** Issue [#5899](https://github.com/ReactiveX/RxJava/issues/5628), PR [#6519](https://github.com/ReactiveX/RxJava/pull/6519)
 
 # API changes
 
