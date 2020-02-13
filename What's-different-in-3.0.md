@@ -1146,6 +1146,51 @@ Renamed to `sequenceEqual` to match the naming in the other reactive classes.
 
 ## API signature changes
 
+### Callable to Supplier
+
+Operators accepting a `java.util.concurrent.Callable` have been changed to accept `io.reactivex.rxjava3.functions.Supplier` instead to enable the callbacks to [throw any](#wider-throws) kind of exceptions.
+
+If the operator was used with a lambda, only a recompilation is needed:
+
+```java
+Flowable.defer(() -> Flowable.just(Math.random()));
+```
+
+However, if explicit implementation was used:
+
+```java
+Flowable.defer(new Callable<Double>() {
+    @Override
+    public Double call() throws Exception {
+        return Math.random();
+    }
+});
+```
+
+the **interface type** (`Callable` -> `Supplier`) and the **method name** (`call` -> `get`) has to be adjusted:
+
+```java
+Flowable.defer(new Supplier<Double>() {
+    @Override
+    public Double get() throws Exception {
+        return Math.random();
+    }
+});
+```
+
+#### Affected operators
+
+(Across all reactive types, multiple overloads.)
+
+| | | |
+|--|--|--|
+defer | error | using
+generate | buffer | collect
+distinct | reduceWith | scanWith
+toMap | toMultimap |
+
+:information_source: **Further references:**  PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511)
+
 ## API removals
 
 ### getValues (hot sources)
