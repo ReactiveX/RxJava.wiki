@@ -78,6 +78,8 @@ However, some features won't be supported:
 
 Due to the state of the Android Desugar tooling, as of writing this page, internals of pre-existing, non Java 8-related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
 
+:information_source: **Related:** Issue #6695, PR #6765, [other PRs](https://github.com/ReactiveX/RxJava/pulls?utf8=%E2%9C%93&q=label%3A%22Java+8%22+)
+
 ## Package structure
 
 RxJava 3 components are located under the `io.reactivex.rxjava3` package (RxJava 1 has `rx` and RxJava 2 is just `io.reactivex`. This allows version 3 to live side by side with the earlier versions. In addition, the core types of RxJava (`Flowable`, `Observer`, etc.) have been moved to `io.reactivex.rxjava3.core`.
