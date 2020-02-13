@@ -89,7 +89,7 @@ The documentation of the current snapshot is under
 
 ## Java 8
 
-For a long time, RxJava was limited to Java 6 API due to how Android was lagging behind in its runtime support. This changed with the upcoming Android Studio 4 previews where a process called [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar)) is able to turn many Java 7 and 8 features into Java 6 compatible ones transparently. 
+For a long time, RxJava was limited to Java 6 API due to how Android was lagging behind in its runtime support. This changed with the upcoming Android Studio 4 previews where a process called [desugaring](https://developer.android.com/studio/preview/features#j8-desugar)) is able to turn many Java 7 and 8 features into Java 6 compatible ones transparently. 
 
 This allowed us to increase the baseline of RxJava to Java 8 and add official support for many Java 8 constructs:
 
@@ -516,7 +516,7 @@ A major release gives the opportunity to clean up and improve the API surface by
 
 RxJava 2.x introduced a custom set of functional interfaces in `io.reactivex.functions` so that use of the library is possible with the same types on Java 6 and Java 8. A secondary reason for such custom types is that the standard Java 8 function types do not support throwing any checked exceptions, which in itself can result in some inconvenience when using RxJava operators.
 
-Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar)ing issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
+Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible [desugaring](https://developer.android.com/studio/preview/features#j8-desugar)ing issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
 
 ```java
 @FunctionalInterface
