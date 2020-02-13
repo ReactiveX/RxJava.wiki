@@ -5,9 +5,11 @@
   - [Java 8](#java-8)
   - [Package structure](#package-structure)
 - [Behavior changes](#behavior-changes)
+  - [More undeliverable errors](#more-undeliverable-errors)
   - [Connectable source reset](#connectable-source-reset)
   - [Flowable.publish pause](#flowablepublish-pause)
-  - [Processor.offer null-check](#processorflow-null-check)
+  - [Processor.offer null-check](#processoroffer-null-check)
+  - [MulticastProcessor.offer fusion-check](#multicastprocessoroffer-fusion-check)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -17,6 +19,14 @@
 - [Miscellaneous](#miscellaneous)
 
 # Introduction
+
+Welcome to the new major release of RxJava, a library for composing asynchronous and event-based programs using observable sequences for the Java VM.
+
+As with every such releases, there have been quite a lot of trivial and non-trivial changes, cleanups and improvements all across the codebase, which warrant some detailed and comprehensive explanations nonetheless.
+
+With each major release, we take the liberty to introduce potential and actual binary and behavioral incompatible changes so that past mistakes can be corrected and technical debt can be repaid.
+
+Please read this guide to its full extent before posting any issue about "why X no longer compiles". Please also take note of sentences marked with :warning: indicating some migration pitfalls. Information about related discussions and the code changes themselves can be found in each section under the :information_source: **Further references:** marker.
 
 ## Maven coordinates
 
