@@ -18,7 +18,7 @@
   - [From-callbacks upfront cancellation](#from-callbacks-upfront-cancellation)
 - [API changes](#api-changes)
   - [Functional interfaces](#functional-interfaces)
-    - [Wider throws](#winder-throws)
+    - [Wider throws](#wider-throws)
   - [New Types](#new-types)
     - [Supplier](#supplier)
   - [API promotions](#api-promotions)
@@ -516,6 +516,48 @@ In addition, Java 8 allows declaring annotations on type argument and type argum
 :information_source: **Further references:** PR [#6840](https://github.com/ReactiveX/RxJava/pull/6840), PR [#6791](https://github.com/ReactiveX/RxJava/pull/6791), PR [#6795](https://github.com/ReactiveX/RxJava/pull/6795)
 
 ### Wider throws
+
+One small drawback with the custom `throws Exception` in the functional interfaces is that some 3rd party APIs may throw a checked exception that is not a descendant of `Exception`, or simply throw `Throwable`.
+
+Therefore, with 3.x, the functional interfaces as well as other support interfaces have been widened and declared with `throws Throwable` in their signature.
+
+This widening should be inconsequential for lambda-based or class-implementations provided to the RxJava methods:
+
+```java
+source.map(v -> {
+    if (v == 0) {
+        throw new Exception();
+    }
+    return v;
+});
+
+source.filter(new Predicate<Integer>() {
+    @Override
+    public boolean test() throws Exception {
+        throw new IOException();
+    }
+});
+```
+
+I.e., there is no need to change `throws Exception` to `throws Throwable` just for the sake of it.
+
+However, if one uses these functional interfaces outside:
+
+```java
+static void Integer callFunction(
+        Function<Integer, Integer> function, Integer value) throws Exception {
+    return function.apply(value);
+}
+```
+
+the widening of `throws` will have to be propagated:
+
+```java
+static void Integer callFunction(
+        Function<Integer, Integer> function, Integer value) throws Throwable {
+    return function.apply(value);
+}
+```
 
 :information_source: **Further references:** PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511), PR [#6579](https://github.com/ReactiveX/RxJava/pull/6579)
 
