@@ -706,6 +706,34 @@ In RxJava 3, the `DisposableContainer` is now part of the public API under `io.r
 
 ## API promotions
 
+The RxJava 2.2.x line has still a couple of [**experimental**](https://github.com/ReactiveX/RxJava#experimental) operators (but no [**beta**](https://github.com/ReactiveX/RxJava#beta)) operators, which have been promoted to standard with 3.x:
+
+### Flowable promotions
+
+- `dematerialize(Function)`
+
+### Observable promotions
+
+- `dematerialize(Function)`
+
+### Maybe promotions
+
+- `doOnTerminate(Action)`
+- `materialize()`
+
+### Single promotions
+
+- `dematerialize(Function)`
+- `materialize()`
+
+### Completable promotions
+
+- `delaySubscription(long, TimeUnit)`
+- `delaySubscription(long, TimeUnit, Scheduler)`
+- `materialize()`
+
+:information_source: **Further references:**  Issue [#6537](https://github.com/ReactiveX/RxJava/pull/6537)
+
 ## API additions
 
 ## API expansions
