@@ -32,7 +32,7 @@ Please read this guide to its full extent before posting any issue about "why X 
 
 ## Maven coordinates
 
-RxJava 3 lives in the group [`io.reactivex.rxjava3`](https://search.maven.org/search?q=io.reactivex.rxjava3) with artifact ID [`rxjava`](https://search.maven.org/artifact/io.reactivex.rxjava3/rxjava). Official language/platform adaptors will also be located under the group [`io.reactivex.rxjava3`].
+RxJava 3 lives in the group [`io.reactivex.rxjava3`](https://search.maven.org/search?q=io.reactivex.rxjava3) with artifact ID [`rxjava`](https://search.maven.org/artifact/io.reactivex.rxjava3/rxjava). Official language/platform adaptors will also be located under the group [`io.reactivex.rxjava3`](https://search.maven.org/search?q=io.reactivex.rxjava3).
 
 The following examples demonstrate the typical import statements. Please consider the latest version and replace `3.0.0` with the numbers from the badge: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava)
 
@@ -348,6 +348,32 @@ source.groupBy(v -> v)
 :information_source: **Further references:** Issue [#6596](https://github.com/ReactiveX/RxJava/pull/6596), PR [#6642](https://github.com/ReactiveX/RxJava/pull/6642)
 
 ## Backpressure in groupBy
+
+The `Flowable.groupBy` operator is even more peculiar in a way that it has to coordinate backpressure from the consumers of its inner group and request from its original `Flowable`. The complication is, such requests can lead to a creation of a new group, a new item for the group that itself requested or a new item for a completely different group altogether. Therefore, groups can affect each other's ability to receive items and can possibly hang the sequence, especially if some groups don't get to be consumed at all.
+
+This latter can happen when groups are merged together with `flatMap` where the number of individual groups is greater than the `flatMap`'s concurrency level (defaul 128) so fresh groups won't get subscribed to and old ones may not complete to make room. With `concatMap`, the same issue can manifest immediately.
+
+Since RxJava is non-blocking, such silent hangs are really difficult to detect and diagnose (i.e., no thread is apparently blocking in `groupBy` or `flatMap`). Therefore, 3.x changed the behavior of `groupBy` so that if the immediate downstream is unable to receive a new group, the sequence terminates with `MissingBackpressureException`:
+
+```java
+Flowable.range(1, 1000)
+.groupBy(v -> v)
+.flatMap(v -> v, 16)
+.test()
+.assertError(MissingBackpressureException);
+```
+
+The error message will also indicate the group index:
+
+> Unable to emit a new group (#16) due to lack of requests. Please make sure the downstream can always accept a new group as well as each group is consumed in order for the whole operator to be able to proceed.
+ 
+Increasing the concurrency level to the right amount (or `Integer.MAX_VALUE` if the number of groups is not known upfront) should resolve the problem:
+
+```java
+.flatMap(v -> v, 1000)
+```
+
+:information_source: **Further references:** Issue [#6641](https://github.com/ReactiveX/RxJava/pull/6641), PR [#6740](https://github.com/ReactiveX/RxJava/pull/6740)
 
 # API changes
 
