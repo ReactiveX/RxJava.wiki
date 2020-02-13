@@ -118,6 +118,67 @@ Sometimes, the design of components and operators turn out to be inadequate, too
 
 The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, fresh consumers would either be unable to receive items from a new connection or would miss items altogether.
 
+With 3.x, connectables have to be reset explicitly when they terminate. This extra steps allows consumers to receive cached items or be prepared for a fresh connection.
+
+### publish-reset example
+
+With `publish`, if the connectable terminates, consumers subscribing later will only receive the terminal event. One has to call `reset()` so that a late consumer will receive items from a fresh connection.
+
+```java
+ConnectableFlowable<Integer> connectable = Flowable.range(1, 10).publish();
+
+// prepare consumers, nothing is signaled yet
+connectable.subscribe(/* ... */);
+connectable.subscribe(/* ... */);
+
+// connect, current consumers will receive items
+connectable.connect();
+
+// let it terminate
+Thread.sleep(2000);
+
+// late consumers now will receive a terminal event
+connectable.subscribe(item -> { }, error -> { }, () -> System.out.println("Done!"));
+
+// reset the connectable to appear fresh again
+connectable.reset();
+
+// fresh consumers, they will also be ready to receive
+connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+
+// connect, the fresh consumer now gets the new items
+connectable.connect();
+```
+### replay-reset example
+
+With `replay`, if the connectable terminates, consumers subscribing later will receive the cached items. One has to call `reset` to discard this cache so that late consumers can then receive fresh items.
+
+```java
+ConnectableFlowable<Integer> connectable = Flowable.range(1, 10).replay();
+
+// prepare consumers, nothing is signaled yet
+connectable.subscribe(System.out::println);
+connectable.subscribe(System.out::println);
+
+// connect, current consumers will receive items
+connectable.connect();
+
+// let it terminate
+Thread.sleep(2000);
+
+// late consumers will still receive the cached items
+connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+
+// reset the connectable to appear fresh again
+connectable.reset();
+
+// fresh consumers, they will also be ready to receive
+connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+
+// connect, the fresh consumer now gets the new items
+connectable.connect();
+```
+
 :information_source: **Further references:** Issue [#5628](https://github.com/ReactiveX/RxJava/issues/5628), PR [#6519](https://github.com/ReactiveX/RxJava/pull/6519)
 
 # API changes
