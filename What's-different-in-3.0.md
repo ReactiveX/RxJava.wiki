@@ -5,6 +5,7 @@
   - [Java 8](#java-8)
   - [Package structure](#package-structure)
 - [Behavior changes](#behavior-changes)
+  - [Connectable source reset](#connectable-source-reset)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -105,6 +106,14 @@ Also since RxJava 3 now requires a Java 8 runtime, the standard library function
 
 
 # Behavior changes
+
+Sometimes, the design of components and operators turn out to be inadequate, too limited or wrong in some circumstances. Major releases such as this allows us to make the necessary changes that would have caused all sorts of problems in a patch release.
+
+## Connectable source reset
+
+The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, 
+
+Further references: PR #6519, Issue #5628
 
 # API changes
 
