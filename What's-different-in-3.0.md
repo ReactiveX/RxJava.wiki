@@ -44,6 +44,7 @@
     - [toFuture](#tofuture)
     - [ofType](#oftype)
     - [doOnLifecycle](#doonlifecycle)
+    - [concatMap to another type](#concatmap-to-another-type)
   - [Java 8 additions](#java-8-additions)
   - [API renames](#api-renames)
   - [API signature changes](#api-signature-changes)
@@ -1037,6 +1038,20 @@ This operator was already available in `Flowable` and `Observable`, now added to
 - [`Completable.doOnLifecycle()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#doOnLifecycle-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Action-)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6877](https://github.com/ReactiveX/RxJava/pull/6877)
+
+### concatMap to another type
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Added varios concatMap-based transformations between `Maybe`, `Single` and `Completable` for `Maybe` and `Single`. These are essentially aliases to the respective `flatMap` operators for better discoverability.
+
+- [`Maybe.concatMapCompletable(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatMapCompletable-io.reactivex.rxjava3.functions.Function-)
+- [`Maybe.concatMapSingle(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatMapSingle-io.reactivex.rxjava3.functions.Function-)
+- [`Single.concatMapCompletable(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatMapCompletable-io.reactivex.rxjava3.functions.Function-)
+- [`Single.concatMapMaybe(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatMapMaybe-io.reactivex.rxjava3.functions.Function-)
+- [`Single.concatMap(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatMap-io.reactivex.rxjava3.functions.Function-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6879](https://github.com/ReactiveX/RxJava/pull/6879)
 
 ## Java 8 additions
 
