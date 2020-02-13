@@ -28,7 +28,6 @@
     - [DisposableContainer](#disposablecontainer)
   - [API promotions](#api-promotions)
   - [API additions](#api-additions)
-  - [API expansions](#api-expansions)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Miscellaneous](#miscellaneous)
@@ -702,7 +701,7 @@ Internally, RxJava 2.x uses an abstraction of a disposable container instead of 
 
 In RxJava 3, the `DisposableContainer` is now part of the public API under `io.reactivex.rxjava3.disposables.DisposableContainer` and no longer causes OSGi issues.
 
-:information_source: **Further references:**  Issue [#6742](https://github.com/ReactiveX/RxJava/pull/6742), PR [#6745](https://github.com/ReactiveX/RxJava/pull/6745)
+:information_source: **Further references:**  Issue [#6742](https://github.com/ReactiveX/RxJava/issues/6742), PR [#6745](https://github.com/ReactiveX/RxJava/pull/6745)
 
 ## API promotions
 
@@ -732,11 +731,29 @@ The RxJava 2.2.x line has still a couple of [**experimental**](https://github.co
 - `delaySubscription(long, TimeUnit, Scheduler)`
 - `materialize()`
 
-:information_source: **Further references:**  Issue [#6537](https://github.com/ReactiveX/RxJava/pull/6537)
+:information_source: **Further references:**  Issue [#6537](https://github.com/ReactiveX/RxJava/issues/6537)
 
 ## API additions
 
-## API expansions
+RxJava 3 received a considerable amount of new operators and methods across its API surface.
+
+### replay with eagerTruncate
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+A limitation with the bounded `replay` operator is that to allow continuous item delivery to slow consumers, a linked list of the cached items has to be maintained. By default, the head node of this list is moved forward when the boundary condition (size, time) mandates it. This setup avoids allocation in exchange for retaining one "invisible" item in the linked list. However, sometimes this retention is unwanted and the allocation overhead of a clean node is acceptable. In 2.x, the `ReplaySubject` and `ReplayProcessor` implementations already allowed for such behavior, but the instance `replay()` operators did not.
+
+With 3.x, the `replay` operators (both connectable and multicasting variants) received overloads, defining an `eagerTruncate` option that performs this type of head node cleanup.
+
+- [`replay(int, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-int-boolean-)
+- [`replay(long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(int, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-int-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(Function, int, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-io.reactivex.rxjava3.functions.Function-int-boolean-)
+- [`replay(Function, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-io.reactivex.rxjava3.functions.Function-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(Function, int, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-io.reactivex.rxjava3.functions.Function-int-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+
+:information_source: **Further references:**  Issue [#6475](https://github.com/ReactiveX/RxJava/issues/6475), PR [#6532](https://github.com/ReactiveX/RxJava/pull/6532)
+
 
 ## API signature changes
 
