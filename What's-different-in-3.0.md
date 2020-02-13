@@ -1144,6 +1144,16 @@ Renamed to `sequenceEqual` to match the naming in the other reactive classes.
 
 :information_source: **Further references:** Issue [#6854](https://github.com/ReactiveX/RxJava/issues/6854), PR [#6856](https://github.com/ReactiveX/RxJava/pull/6856)
 
+### Maybe.flatMapSingleElement
+
+The operator was confusing and has been renamed to `flatMapSingle`, replacing the original `Maybe.flatMapSingle`. The original behavior (i.e., signaling `NoSuchElementException` if the `Maybe` is empty) can be emulated via `toSingle()`.
+
+```java
+source.flatMapSingle(item -> singleSource).toSingle()
+```
+
+:information_source: **Further references:** Issue [#6878](https://github.com/ReactiveX/RxJava/issues/6878), PR [#6891](https://github.com/ReactiveX/RxJava/pull/6891)
+
 ## API signature changes
 
 ### Callable to Supplier
@@ -1218,6 +1228,21 @@ The signature was wrongly declared with a `Flowable` instead of a more general `
 - [`buffer(Publisher, Function, Supplier)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#buffer-org.reactivestreams.Publisher-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.Supplier-)
 
 :information_source: **Further references:** PR [#6858](https://github.com/ReactiveX/RxJava/pull/6858)
+
+### Maybe.flatMapSingle
+
+The operator was not in line with how `flatMap`s are expected to operate (i.e., it signaled `NoSuchElementException`
+if the `Maybe` was empty). The `flatMapSingleElement` operator has been renamed to be the `flatMapSingle` operator. 
+
+- [`flatMapSingle(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#flatMapSingle-io.reactivex.rxjava3.functions.Function-)
+
+The original error behavior can be emulated via `toSingle()`:
+
+```java
+source.flatMapSingle(item -> singleSource).toSingle()
+```
+
+:information_source: **Further references:** Issue [#6878](https://github.com/ReactiveX/RxJava/issues/6878), PR [#6891](https://github.com/ReactiveX/RxJava/pull/6891)
 
 ## API removals
 
