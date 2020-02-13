@@ -1102,7 +1102,19 @@ The method was ambiguous and/or inviting wrong usage in other languages. They ha
 - [`startWithItem`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWithItem-T-)
 - [`startWithIterable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWithIterable-java.lang.Iterable-)
 
-:information_source: **Further references:**  Issue [#6122](https://github.com/ReactiveX/RxJava/issues/6122), PR [##6530](https://github.com/ReactiveX/RxJava/pull/#6530)
+:information_source: **Further references:**  Issue [#6122](https://github.com/ReactiveX/RxJava/issues/6122), PR [#6530](https://github.com/ReactiveX/RxJava/pull/6530)
+
+### onErrorResumeNext with source
+
+The method was ambiguous and/or inviting wrong usage in other languages. They have now been renamed to `onErrorResumeWith` across all types.
+
+- [`Flowable.onErrorResumeWith()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#onErrorResumeWith-org.reactivestreams.Publisher-)
+- [`Observable.onErrorResumeWith()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#onErrorResumeWith-io.reactivex.rxjava3.core.ObservableSource-)
+- [`Maybe.onErrorResumeWith()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#onErrorResumeWith-io.reactivex.rxjava3.core.MaybeSource-)
+- [`Single.onErrorResumeWith()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#onErrorResumeWith-io.reactivex.rxjava3.core.SingleSource-)
+- [`Completable.onErrorResumeWith()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#onErrorResumeWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+:information_source: **Further references:**  Issue [#6551](https://github.com/ReactiveX/RxJava/issues/6551), PR [#6556](https://github.com/ReactiveX/RxJava/pull/6556)
 
 ## API signature changes
 
