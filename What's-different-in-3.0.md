@@ -811,7 +811,31 @@ The underlying `blockingIterable` operator had already the option to specify the
 
 **Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
 
-For API consistency, the callback-based `blockingSubscribe` methods have been introduced to `Maybe`
+For API consistency, the callback-based `blockingSubscribe` methods have been introduced to `Maybe`, `Single` and `Completable` respectively.
+
+#### Maybe
+
+- [`blockingSubscribe()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#blockingSubscribe--)
+- [`blockingSubscribe(Consumer)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#blockingSubscribe-io.reactivex.rxjava3.functions.Consumer-)
+- [`blockingSubscribe(Consumer, Consumer)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#blockingSubscribe-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Consumer-)
+- [`blockingSubscribe(Consumer, Consumer, Action)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#blockingSubscribe-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Action-)
+- [`blockingSubscribe(MaybeObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#blockingSubscribe-io.reactivex.rxjava3.core.MaybeObserver-)
+
+#### Single
+
+- [`blockingSubscribe()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#blockingSubscribe--)
+- [`blockingSubscribe(Consumer)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#blockingSubscribe-io.reactivex.rxjava3.functions.Consumer-)
+- [`blockingSubscribe(Consumer, Consumer)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#blockingSubscribe-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Consumer-)
+- [`blockingSubscribe(SingleObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#blockingSubscribe-io.reactivex.rxjava3.core.SingleObserver-)
+
+#### Completable
+
+- [`blockingSubscribe()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#blockingSubscribe--)
+- [`blockingSubscribe(Action)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#blockingSubscribe-io.reactivex.rxjava3.functions.Action-)
+- [`blockingSubscribe(Action, Consumer)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#blockingSubscribe-io.reactivex.rxjava3.functions.Action-io.reactivex.rxjava3.functions.Consumer-)
+- [`blockingSubscribe(CompletableObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#blockingSubscribe-io.reactivex.rxjava3.core.CompletableObserver-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6862](https://github.com/ReactiveX/RxJava/pull/6862)
 
 ## API signature changes
 
