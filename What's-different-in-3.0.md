@@ -23,6 +23,9 @@
   - [New Types](#new-types)
     - [Supplier](#supplier)
     - [Converters](#converters)
+  - [Moved components](#moved-components)
+    - [Disposables](#disposables)
+    - [DisposableContainer](#disposablecontainer)
   - [API promotions](#api-promotions)
   - [API additions](#api-additions)
   - [API expansions](#api-expansions)
@@ -513,7 +516,7 @@ A major release gives the opportunity to clean up and improve the API surface by
 
 RxJava 2.x introduced a custom set of functional interfaces in `io.reactivex.functions` so that use of the library is possible with the same types on Java 6 and Java 8. A secondary reason for such custom types is that the standard Java 8 function types do not support throwing any checked exceptions, which in itself can result in some inconvenience when using RxJava operators.
 
-Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible desugaring issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
+Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar)ing issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
 
 ```java
 @FunctionalInterface
@@ -675,6 +678,32 @@ source.to(new FlowableConverter<Integer, Integer>() {
 :information_source: **Further references:**  Issue [#5654](https://github.com/ReactiveX/RxJava/pull/5654), PR [#6514](https://github.com/ReactiveX/RxJava/pull/6514)
 
 ## Moved components
+
+### Disposables
+
+Moving to Java 8 and Android's [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar) tooling allows the use of static interface methods instead of separate factory classes. The support class `io.reactivex.disposables.Disposables` was a prime candidate for moving all of its methods into the `Disposable` interface itself (`io.reactivex.rxjava3.disposables.Disposable`).
+
+Uses of the factory methods:
+
+```java
+Disposable d = Disposables.empty();
+```
+
+should now be turned into:
+
+```java
+Disposable d = Disposable.empty();
+```
+
+:information_source: **Further references:**  PR [#6781](https://github.com/ReactiveX/RxJava/pull/6781)
+
+### DisposableContainer
+
+Internally, RxJava 2.x uses an abstraction of a disposable container instead of using `CompositeDisposable` everywhere, allowing a more appropriate container type to be used. This is achieved via an internal `DisposableContainer` implemented by `CompositeDisposable` as well as other internal components. Unfortunately, since the public class referenced an internal interface, RxJava was causing warnings in OSGi environments.
+
+In RxJava 3, the `DisposableContainer` is now part of the public API under `io.reactivex.rxjava3.disposables.DisposableContainer` and no longer causes OSGi issues.
+
+:information_source: **Further references:**  Issue [#6742](https://github.com/ReactiveX/RxJava/pull/6742), PR [#6745](https://github.com/ReactiveX/RxJava/pull/6745)
 
 ## API promotions
 
