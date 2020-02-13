@@ -22,6 +22,7 @@
     - [Wider throws](#wider-throws)
   - [New Types](#new-types)
     - [Supplier](#supplier)
+    - [Converters](#converters)
   - [API promotions](#api-promotions)
   - [API additions](#api-additions)
   - [API expansions](#api-expansions)
@@ -622,6 +623,57 @@ Flowable.defer(new Supplier<Double>() {
 See the [API signature changes](#api-signature-changes) section on which operators are affected.
 
 :information_source: **Further references:** PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511)
+
+### Converters
+
+In 2.x, the `to()` operator used the generic `Function` to allow assembly-time conversion of flows into arbitrary types. The drawback of this
+approach was that each base reactive type had the same `Function` interface in their method signature, 
+thus it was impossible to implement multiple converters for different reactive types within the same class. 
+To work around this issue, the `as` operator and `XConverter` interfaces have been introduced
+in 2.x, which interfaces are distinct and can be implemented on the same class. Changing the signature of `to` in 2.x was not possible due
+to the pledged binary compatibility of the library.
+
+From 3.x, the `as()` methods have been removed and the `to()` methods now each work with their respective `XConverter` interfaces (hosted in package `io.reactivex.rxjava3.core`):
+
+| Before | 3.x |
+|--|--|
+| `Flowable.to(Function<Flowable<T>, R>)` |  `Flowable.to(FlowableConverter<T, R>)` | 
+| `Observable.to(Function<Observable<T>, R>)` | `Observable.to(ObservableConverter<T, R>)` | 
+| `Maybe.to(Function<Flowable<T>, R>)` | `Maybe.to(MaybeConverter<T, R>)` | 
+| `Single.to(Function<Flowable<T>, R>)` | `Maybe.to(SingleConverter<T, R>)` | 
+| `Completable.to(Function<Completable, R>)` | `Completable.to(CompletableConverter<R>)` | 
+| `ParallelFlowable.to(Function<ParallelFlowable<T>, R)` | `ParallelFlowable.to(ParallelFlowableConverter<T, R>)` | 
+
+If one was using these methods with a lambda expression, only a recompilation is needed:
+
+```java
+// before
+source.to(flowable -> flowable.blockingFirst());
+
+// after
+source.to(flowable -> flowable.blockingFirst());
+```
+
+If one was implementing a Function interface (typically anonymously), the interface type, type arguments and the `throws` clause have to be adjusted
+
+```java
+// before
+source.to(new Function<Flowable<Integer>, Integer>() {
+    @Override
+    public Integer apply(Flowable<Integer> t) throws Exception {
+        return t.blockingFirst();
+    }
+});
+
+// after
+source.to(new FlowableConverter<Integer, Integer>() {
+    @Override
+    public Integer apply(Flowable<Integer> t) {
+        return t.blockingFirst();
+    }
+});
+```
+
 
 ## Moved components
 
