@@ -33,6 +33,7 @@
     - [Schedulers.from fair mode](#schedulersfrom-fair-mode)
     - [blockingForEach with buffer size](#blockingforeach-with-buffer-size)
     - [blockingSubscribe](#blockingSubscribe)
+    - [Maybe.delay with delayError](#maybedelay-with-delayerror)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Miscellaneous](#miscellaneous)
@@ -836,6 +837,17 @@ For API consistency, the callback-based `blockingSubscribe` methods have been in
 - [`blockingSubscribe(CompletableObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#blockingSubscribe-io.reactivex.rxjava3.core.CompletableObserver-)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6862](https://github.com/ReactiveX/RxJava/pull/6862)
+
+### Maybe.delay with delayError
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Completable`
+
+The option, available in every other reactive type, to delay the errors optionally as well was missing from `Maybe`.
+
+- [`delay(long, TimeUnit, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#delay-long-java.util.concurrent.TimeUnit-boolean-)
+- [`delay(long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#delay-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+
+:information_source: **Further references:**  Issue [#6863](https://github.com/ReactiveX/RxJava/issues/6863), PR [#6864](https://github.com/ReactiveX/RxJava/pull/6864)
 
 ## API signature changes
 
