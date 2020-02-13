@@ -1180,7 +1180,7 @@ Observable<Integer> result = source.dematerialize(v -> v);
 
 ### onExceptionResumeNext
 
-The operator was apparently not used anywhere and has been removed. It can be emulated via `onErrorResumeNext`: 
+The operator was apparently not used anywhere and has been removed from all types. It's function can be emulated via `onErrorResumeNext`: 
 
 ```java
 source.onErrorResumeNext(
@@ -1188,7 +1188,17 @@ source.onErrorResumeNext(
         ? fallback : Obserable.error(error))
 ```
 
-:information_source: **Further references:** PR [#6554](https://github.com/ReactiveX/RxJava/pull/6554), PR [#6564](https://github.com/ReactiveX/RxJava/pull/6564), PR [#6844](https://github.com/ReactiveX/RxJava/pull/6844)
+:information_source: **Further references:** Issue [#6554](https://github.com/ReactiveX/RxJava/issues/6554), PR [#6564](https://github.com/ReactiveX/RxJava/pull/6564), PR [#6844](https://github.com/ReactiveX/RxJava/pull/6844)
+
+### buffer with boundary supplier
+
+This operator did not see much use and have been removed from `Flowable` and `Observable`. It can be emulated with the plain [sourced versiong](http://reactivex.io/RxJava/2.x/javadoc/io/reactivex/Flowable.html#buffer-org.reactivestreams.Publisher-):
+
+```java
+source.buffer(Observable.defer(supplier).take(1).repeat())
+```
+
+:information_source: **Further references:** Issue [#6555](https://github.com/ReactiveX/RxJava/issues/6555), PR [#6564](https://github.com/ReactiveX/RxJava/pull/6564)
 
 # Miscellaneous
 
