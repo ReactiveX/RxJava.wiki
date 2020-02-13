@@ -16,6 +16,7 @@
   - [CompositeException cause generation](#compositeexception-cause-generation)
   - [Parameter validation exception change](#parameter-validation-exception-change)
   - [From-callbacks upfront cancellation](#from-callbacks-upfront-cancellation)
+  - [Using cleanup order](#using-cleanup-order)
 - [API changes](#api-changes)
   - [Functional interfaces](#functional-interfaces)
     - [Wider throws](#wider-throws)
@@ -493,6 +494,14 @@ verify(run, never()).run();
 ```
 
 :information_source: **Further references:** PR [#6873](https://github.com/ReactiveX/RxJava/pull/6873)
+
+## Using cleanup order
+
+The operator `using` has an `eager` parameter to determine when the resource should be cleaned up: `true` means before-termination and `false` means after-termination. Unfortunately, this setting didn't affect the cleanup order upon donwstream cancellation and was always cleaning up the resource before cancelling the upstream.
+
+In 3.x, the cleanup order is now consistent when the sequence terminates or gets cancelled: `true` means before-termination or before cancelling the upstream, `false` means after-termination or after cancelling the upstream.
+
+:information_source: **Further references:** Issue [#6347](https://github.com/ReactiveX/RxJava/pull/6347), PR [#6534](https://github.com/ReactiveX/RxJava/pull/6534)
 
 # API changes
 
