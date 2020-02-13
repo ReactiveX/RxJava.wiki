@@ -144,6 +144,41 @@ Also since RxJava 3 now requires a Java 8 runtime, the standard library function
 
 Sometimes, the design of components and operators turn out to be inadequate, too limited or wrong in some circumstances. Major releases such as this allows us to make the necessary changes that would have caused all sorts of problems in a patch release.
 
+## More undeliverable errors
+
+With RxJava 2.x, [the goal was set](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0#error-handling) to not let any errors slip away in case the sequence is no longer able to deliver them to the consumers for some reason. Despite our best efforts, errors still could have been lost in a various race conditions across many dozen operators.
+
+Fixing this in a 2.x patch would have caused too much trouble, therefore, the fix was postponed to the, otherwise already considerably changing, 3.x release. Now, cancelling an operator that delays errors internally will signal those errors to the global error handler via `RxJavaPlugins.onError()`.
+
+### undeliverable-example
+
+```java
+RxJavaPlugins.setOnErrorHandler(error -> System.out.println(error));
+
+PublishProcessor<Integer> main = PublishProcessor.create();
+PublishProcessor<Integer> inner = PublishProcessor.create();
+
+// switchMapDelayError will delay all errors
+TestSubscriber<Integer> ts = main.switchMapDelayError(v -> inner).test();
+
+main.onNext(1);
+
+// the inner fails
+inner.onError(new IOException());
+
+// the consumer is still clueless
+ts.assertEmpty();
+
+// the consumer cancels
+ts.cancel();
+
+// console prints 
+// io.reactivex.rxjava3.exceptions.UndeliverableException: java.io.IOException
+```
+
+
+:information_source: **Further references:** [PRs](https://github.com/ReactiveX/RxJava/pulls?utf8=%E2%9C%93&q=is%3Apr+undeliverable+is%3Aclosed+label%3A3.x)
+
 ## Connectable source reset
 
 The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, fresh consumers would either be unable to receive items from a new connection or would miss items altogether.
@@ -197,13 +232,19 @@ connectable.connect();
 Thread.sleep(2000);
 
 // late consumers will still receive the cached items
-connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+connectable.subscribe(
+    System.out::println, 
+    error -> { }, 
+    () -> System.out.println("Done!"));
 
 // reset the connectable to appear fresh again
 connectable.reset();
 
 // fresh consumers, they will also be ready to receive
-connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+connectable.subscribe(
+    System.out::println, 
+    error -> { }, 
+    () -> System.out.println("Done!"));
 
 // connect, the fresh consumer now gets the new items
 connectable.connect();
