@@ -13,6 +13,7 @@
   - [Group abandonment in groupBy](#group-abandonment-in-groupby)
   - [Backpressure in groupBy](#backpressure-in-groupby)
   - [Window abandonment in window](#window-abandonment-in-window)
+  - [CompositeException cause generation](#compositeexception-cause-generation)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -422,6 +423,32 @@ source.window(1, TimeUnit.SECONDS)
 ```
 
 :information_source: **Further references:** PR [#6758](https://github.com/ReactiveX/RxJava/pull/6758), PR [#6761](https://github.com/ReactiveX/RxJava/pull/6761), PR [#6762](https://github.com/ReactiveX/RxJava/pull/6762)
+
+## CompositeException cause generation
+
+In 1.x and 2.x, calling the `CompositeException.getCause()` method resulted in a generation of a chain of exceptions from the internal list of aggregated exceptions. This was mainly done because Java 6 lacks the suppressed exception feature of Java 7+ exceptions. However, the implementation was possibly mutating exceptions or, sometimes, unable to establish a chain at all. Given the source of the original contribution of the method, it was risky to fix the issues with it in 2.x.
+
+With 3.x, the method constructs a cause exception that when asked for a stacktrace, generates an output without touching the aggregated exceptions (which is IDE friendly and should be navigable):
+
+```
+Multiple exceptions (2)
+|-- io.reactivex.rxjava3.exceptions.TestException: ex3
+    at io.reactivex.rxjava3.exceptions.CompositeExceptionTest.nestedMultilineMessage(CompositeExceptionTest.java:341)
+|-- io.reactivex.rxjava3.exceptions.TestException: ex4
+    at io.reactivex.rxjava3.exceptions.CompositeExceptionTest.nestedMultilineMessage(CompositeExceptionTest.java:342)
+  |-- io.reactivex.rxjava3.exceptions.CompositeException: 2 exceptions occurred. 
+      at io.reactivex.rxjava3.exceptions.CompositeExceptionTest.nestedMultilineMessage(CompositeExceptionTest.java:337)
+    |-- io.reactivex.rxjava3.exceptions.CompositeException.ExceptionOverview: 
+        Multiple exceptions (2)
+        |-- io.reactivex.rxjava3.exceptions.TestException: ex1
+            at io.reactivex.rxjava3.exceptions.CompositeExceptionTest.nestedMultilineMessage(CompositeExceptionTest.java:335)
+        |-- io.reactivex.rxjava3.exceptions.TestException: ex2
+            at io.reactivex.rxjava3.exceptions.CompositeExceptionTest.nestedMultilineMessage(CompositeExceptionTest.java:336)
+```
+
+![image](https://user-images.githubusercontent.com/1269832/70315342-a9308600-1819-11ea-81d2-b56694dbd9e8.png)
+
+:information_source: **Further references:** Issue[#6747](https://github.com/ReactiveX/RxJava/pull/6747), PR [#6748](https://github.com/ReactiveX/RxJava/pull/6748)
 
 # API changes
 
