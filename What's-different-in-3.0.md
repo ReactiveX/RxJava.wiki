@@ -25,6 +25,7 @@
   - [API promotions](#api-promotions)
   - [API additions](#api-additions)
   - [API expansions](#api-expansions)
+  - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
   - [Moved components](#moved-components)
 - [Miscellaneous](#miscellaneous)
@@ -574,7 +575,53 @@ static void Integer callFunction(
 
 ### Supplier
 
+RxJava 2.x already supported the standard `java.util.concurrent.Callable` whose `call` method is declared with `throws Exception` by default. Unfortunately, when our custom functional interfaces were [widened to `throws Throwable`](#widen-throws), it was impossible to widen `Callable` because no in Java, implementations can't widen the `throws` clause, only narrow or abandon it.
 
+Therefore, 3.x introduces the `io.reactivex.rxjava3.functions.Supplier` interface that defines the widest `throws` possible:
+
+```java
+interface Supplier<@NonNull R> {
+    R get() throws Throwable;
+}
+```
+
+<a name="#supplier"><a href="#supplier">⚠️</a> **Note on running "Organize Imports" from the IDE**
+
+Due to naming matches, IDE's tend to import `java.util.function.Supplier` instead of picking RxJava's `io.reactivex.rxjava3.functions.Supplier`. Also IDEs tend to give a non-descriptive errors such as "Suppliercan't be converted to Supplier", omitting the fact about the package differences.
+
+<a name="#supplier"><a href="#supplier">⚠️</a> **Signature change**
+
+To comply with the support for wider throws functional interfaces, many operators used to take `java.util.concurrent.Callable` now take `io.reactivex.rxjava3.functions.Supplier` instead. If the operator was used with a lambda, only a recompilation is needed:
+
+```java
+Flowable.defer(() -> Flowable.just(Math.random()));
+```
+
+However, if explicit implementation was used:
+
+```java
+Flowable.defer(new Callable<Double>() {
+    @Override
+    public Double call() throws Exception {
+        return Math.random();
+    }
+});
+```
+
+the **interface type** (`Callable` -> `Supplier`) and the **method name** (`call` -> `get`) has to be adjusted:
+
+```java
+Flowable.defer(new Supplier<Double>() {
+    @Override
+    public Double get() throws Exception {
+        return Math.random();
+    }
+});
+```
+
+See the [API signature changes](#api-signature-changes) section on which operators are affected.
+
+:information_source: **Further references:** PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511)
 
 ## Moved components
 
@@ -583,6 +630,8 @@ static void Integer callFunction(
 ## API additions
 
 ## API expansions
+
+## API signature changes
 
 ## API removals
 
