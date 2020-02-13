@@ -1132,27 +1132,17 @@ The behavior and signature was confusing (i.e., returning `null` or a `Throwable
 
 Based on user feedback, the following methods have been removed from `TestSubscriber` and `TestObserver` respectively due to being less useful outside testing RxJava itself:
 
-- `assertErrorMessage`
-- assertFailure(Predicate, T...)
-assertFailureAndMessage
-assertNever(Predicate)
-assertNever(T)
-assertNoTimeout
-assertNotSubscribed
-assertNotTerminated
-assertSubscribed
-assertTerminated
-assertTimeout
-assertValueSequenceOnly
-assertValueSet
-assertValueSetOnly
-awaitCount(int, Runnable)
-awaitCount(int, Runnable, long)
-awaitTerminalEvent
-awaitTerminalEvent(long TimeUnit)
-clearTimeout
+| | | | |
+|--|--|--|--|
+assertErrorMessage | assertFailure(Predicate, T...) | assertFailureAndMessage | assertNever(Predicate)
+assertNever(T) | assertNoTimeout | assertNotSubscribed | assertNotTerminated
+assertSubscribed | assertTerminated | assertTimeout | assertValueSequenceOnly
+assertValueSet | assertValueSetOnly | awaitCount(int, Runnable) | awaitCount(int, Runnable, long)
+awaitTerminalEvent | awaitTerminalEvent(long TimeUnit) | clearTimeout | completions
+errorCount | errors | getEvents | isTerminated
+isTimeout | lastThread | valueCount | assertOf
 
-:information_source: **Further references:**  Issue [#6153](https://github.com/ReactiveX/RxJava/issues/5622), PR [#6526](https://github.com/ReactiveX/RxJava/pull/6526)
+:information_source: **Further references:**  Issue [#5622](https://github.com/ReactiveX/RxJava/issues/5622), PR [#6526](https://github.com/ReactiveX/RxJava/pull/6526)
 
 # Miscellaneous
 
