@@ -1132,8 +1132,8 @@ The behavior and signature was confusing (i.e., returning `null` or a `Throwable
 
 Based on user feedback, the following methods have been removed from `TestSubscriber` and `TestObserver` respectively due to being less useful outside testing RxJava itself:
 
-| | | | |
-|--|--|--|--|
+| | | |
+|--|--|--|
 assertErrorMessage | assertFailure(Predicate, T...) | assertFailureAndMessage
 assertNever(Predicate) | assertNever(T) | assertNoTimeout
 assertNotSubscribed | assertNotTerminated | assertSubscribed
@@ -1146,6 +1146,49 @@ isTimeout | lastThread | valueCount
 assertOf
 
 :information_source: **Further references:**  Issue [#6153](https://github.com/ReactiveX/RxJava/issues/6153), PR [#6526](https://github.com/ReactiveX/RxJava/pull/6526)
+
+### replay with Scheduler
+
+The`replay(Scheduler)` and other overloads were carried over from the original Rx.NET API set but appears to be unused. Most use cases capture the connectable anyway so there is no much benefit from inlining an `observeOn` into a connectable:
+
+```java
+ConnectableFlowable<Integer> connectable = source.replay();
+
+Flowable<Integr> flowable = connectable.observeOn(Schedulers.io());
+
+// hand flowable to consumers
+flowable.subscribe();
+
+connectable.connect();
+```
+
+:information_source: **Further references:** PR [#6539](https://github.com/ReactiveX/RxJava/pull/6539)
+
+### deserialize()
+
+The `Flowable.dematerialize()` and `Observable.dematerialize()` were inherently type-unsafe and have been removed. In Rx.NET, the extension methods allowed `dematerialize()` to be applied to `Observable<Notification<T>>` only, but there is no way for doing it in Java as it has no extension methods and one can't restrict a method to appear only with a certain type argument scheme.
+
+Use `deserialize(Function)` instead.
+
+```java
+Observable<Notification<Integer>> source = ...
+
+Observable<Integer> result = source.dematerialize(v -> v);
+```
+
+:information_source: **Further references:** PR [#6539](https://github.com/ReactiveX/RxJava/pull/6539)
+
+### onExceptionResumeNext
+
+The operator was apparently not used anywhere and has been removed. It can be emulated via `onErrorResumeNext`: 
+
+```java
+source.onErrorResumeNext(
+    error -> error instanceof Exception 
+        ? fallback : Obserable.error(error))
+```
+
+:information_source: **Further references:** PR [#6554](https://github.com/ReactiveX/RxJava/pull/6554), PR [#6564](https://github.com/ReactiveX/RxJava/pull/6564), PR [#6844](https://github.com/ReactiveX/RxJava/pull/6844)
 
 # Miscellaneous
 
