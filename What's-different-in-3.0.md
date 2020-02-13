@@ -10,6 +10,8 @@
   - [Flowable.publish pause](#flowablepublish-pause)
   - [Processor.offer null-check](#processoroffer-null-check)
   - [MulticastProcessor.offer fusion-check](#multicastprocessoroffer-fusion-check)
+  - [Group abandonment in groupBy](#group-abandonment-in-groupby)
+  - [Backpressure in groupBy](#backpressure-in-groupby)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -300,6 +302,52 @@ ts.asssertValuesOnly(1);
 ```
 
 :information_source: **Further references:** PR [#6799](https://github.com/ReactiveX/RxJava/pull/6799)
+
+## MulticastProcessor.offer fusion-check
+
+`MulticastProcessor` was designed to be processor that coordinates backpressure like the `Flowable.publish` operators do. It includes internal optimizations such as operator-fusion when subscribing it to the right kind of source.
+
+Since users can retain the reference to the processor itself, they could, in concept, call the `onXXX` methods and possibly cause trouble. Same is true for the `offer` method which, when called while the aforementioned fusion is taking place, lead to undefined behavior in 2.x.
+
+With 3.x, the `offer` method will throw an `IllegalStateException` and not disturb the internal state of the processor.
+
+:information_source: **Further references:** PR [#6799](https://github.com/ReactiveX/RxJava/pull/6799)
+
+## Group abandonment in groupBy
+
+The `groupBy` operator is one of the peculiar operators that signals reactive sources as its main output where consumers are expected to subscribe to these inner sources as well. Consequently, if the main sequence gets cancelled (i.e., the `Flowable<GroupedFlowable<T>>` itself), the consumers should still keep receiving items on their groups but no new groups should be created. The original source can then only be cancelled if all of such inner consumers have cancelled as well.
+
+However, in 2.x, there is nothing forcing the consumption of the inner sources and thus groups may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
+
+With 3.x, the behavior of `groupBy` has been changed so that when it emits a group, the downstream has to subscribe to it synchronously. Otherwise, the group is considered "abandoned" and terminated. This way, abandoned groups won't prevent the cancellation of the original source. If a late consumer still subscribes to the group, the item that triggered the group creation will be still available.
+
+Synchronous subscription means the following flow setups **will cause abandonment** and possibly group re-creation:
+
+```java
+// observeOn creates a time gap between group emission
+// and subscription
+source.groupBy(v -> v)
+.observeOn(Schedulers.computation())
+.flatMap(g -> g)
+
+// subscribeOn creates a time gap too
+source.groupBy(v -> v)
+.flatMap(g -> g.subscribeOn(Schedulers.computation()))
+```
+
+Since the groups are essentially hot sources, one should use `observeOn` to move the processing of the items safely to another thread anyway:
+
+```java
+source.groupBy(v -> v)
+.flatMap(g -> 
+    g.observeOn(Schedulers.computation())
+    .map(v -> v + 1)
+)
+```
+
+:information_source: **Further references:** Issue [#6596](https://github.com/ReactiveX/RxJava/pull/6596), PR [#6642](https://github.com/ReactiveX/RxJava/pull/6642)
+
+## Backpressure in groupBy
 
 # API changes
 
