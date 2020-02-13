@@ -40,9 +40,11 @@ dependencies {
 </dependency>
 ```
 
+:information_source: **Further references:** PR [#6421](https://github.com/ReactiveX/RxJava/pull/6421)
+
 ## JavaDocs
 
-The documentation of the various components can be found at 
+The 3.x documentation of the various components can be found at 
 
 - http://reactivex.io/RxJava/3.x/javadoc/
 
@@ -50,7 +52,7 @@ Sub-version specific documentation is available under a version tag, for example
 
 - http://reactivex.io/RxJava/3.x/javadoc/3.0.0-RC9
 
-(replace `3.0.0-RC9` with `3.0.1` and so on in the future).
+(replace `3.0.0-RC9` with the numbers from the badge: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava)).
 
 The documentation of the current snapshot is under
 
@@ -78,7 +80,7 @@ However, some features won't be supported:
 
 Due to the state of the Android Desugar tooling, as of writing this page, internals of pre-existing, non Java 8-related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
 
-:information_source: **Related:** Issue #6695, PR #6765, [other PRs](https://github.com/ReactiveX/RxJava/pulls?utf8=%E2%9C%93&q=label%3A%22Java+8%22+)
+:information_source: **Further references:** Issue [#6695](https://github.com/ReactiveX/RxJava/issues/6695), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), [other PRs](https://github.com/ReactiveX/RxJava/pulls?utf8=%E2%9C%93&q=label%3A%22Java+8%22+)
 
 ## Package structure
 
@@ -106,6 +108,7 @@ Due to naming matches, IDE's tend to import `java.util.Observable` instead of pi
 
 Also since RxJava 3 now requires a Java 8 runtime, the standard library functional interfaces, such as `java.util.function.Function`, may be picked instead of `io.reactivex.rxjava3.functions.Function`. IDEs tend to give a non-descriptive errors such as "Function can't be converted to Function", omitting the fact about the package differences.
 
+:information_source: **Further references:** PR [#6621](https://github.com/ReactiveX/RxJava/pull/6621)
 
 # Behavior changes
 
@@ -113,9 +116,9 @@ Sometimes, the design of components and operators turn out to be inadequate, too
 
 ## Connectable source reset
 
-The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, 
+The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, fresh consumers would either be unable to receive items from a new connection or would miss items altogether.
 
-Further references: PR #6519, Issue #5628
+:information_source: **Further references:** Issue [#5628](https://github.com/ReactiveX/RxJava/issues/5628), PR [#6519](https://github.com/ReactiveX/RxJava/pull/6519)
 
 # API changes
 
