@@ -45,6 +45,7 @@
     - [ofType](#oftype)
     - [doOnLifecycle](#doonlifecycle)
     - [concatMap to another type](#concatmap-to-another-type)
+    - [concat with delayError](#concat-with-delayerror)
   - [Java 8 additions](#java-8-additions)
   - [API renames](#api-renames)
   - [API signature changes](#api-signature-changes)
@@ -1052,6 +1053,34 @@ Added varios concatMap-based transformations between `Maybe`, `Single` and `Comp
 - [`Single.concatMap(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatMap-io.reactivex.rxjava3.functions.Function-)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6879](https://github.com/ReactiveX/RxJava/pull/6879)
+
+### concat with delayError
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+The delayError variants of the `concat` operator was missing across.
+
+#### Maybe
+
+- [`Maybe.concatArrayEagerDelayError(Maybe...)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatArrayEagerDelayError-io.reactivex.rxjava3.core.MaybeSource...-)
+- [`Maybe.concatDelayError(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatDelayError-org.reactivestreams.Publisher-int-)
+
+#### Single
+
+- [`Single.concatArrayDelayError(Single...)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatArrayDelayError-io.reactivex.rxjava3.core.SingleSource...-)
+- [`Single.concatArrayEagerDelayError`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatArrayEagerDelayError-io.reactivex.rxjava3.core.SingleSource...-)
+- [`Single.concatDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatDelayError-java.lang.Iterable-)
+- [`Single.concatDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatDelayError-org.reactivestreams.Publisher-)
+- [`Single.concatDelayError(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatDelayError-org.reactivestreams.Publisher-int-)
+
+#### Completable
+
+- [`Completable.concatArrayDelayError(Completable...)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#concatArrayDelayError-io.reactivex.rxjava3.core.CompletableSource...-)
+- [`Completable.concatDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#concatDelayError-java.lang.Iterable-)
+- [`Completable.concatDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#concatDelayError-org.reactivestreams.Publisher-)
+- [`Completable.concatDelayError(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#concatDelayError-org.reactivestreams.Publisher-int-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6881](https://github.com/ReactiveX/RxJava/pull/6881)
 
 ## Java 8 additions
 
