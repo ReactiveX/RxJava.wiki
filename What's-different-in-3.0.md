@@ -745,6 +745,17 @@ A limitation with the bounded `replay` operator is that to allow continuous item
 
 With 3.x, the `replay` operators (both connectable and multicasting variants) received overloads, defining an `eagerTruncate` option that performs this type of head node cleanup.
 
+#### Flowable
+
+- [`replay(int, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-int-boolean-)
+- [`replay(long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(int, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-int-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(Function, int, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-io.reactivex.rxjava3.functions.Function-int-boolean-)
+- [`replay(Function, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-io.reactivex.rxjava3.functions.Function-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+- [`replay(Function, int, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#replay-io.reactivex.rxjava3.functions.Function-int-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
+
+#### Observable
+
 - [`replay(int, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-int-boolean-)
 - [`replay(long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
 - [`replay(int, long, TimeUnit, Scheduler, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#replay-int-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-boolean-)
@@ -754,6 +765,19 @@ With 3.x, the `replay` operators (both connectable and multicasting variants) re
 
 :information_source: **Further references:**  Issue [#6475](https://github.com/ReactiveX/RxJava/issues/6475), PR [#6532](https://github.com/ReactiveX/RxJava/pull/6532)
 
+### concatMap with Scheduler
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+A property of the `concatMap` operator is that the `mapper` function may be invoked either on the subscriber's thread or the currently completing inner source's thread. There is no good way to control this thread of invocation from the outside, therefore, new overloads have been added in 3.x with an additional `Scheduler` parameter:
+
+#### Flowable
+
+
+
+#### Observable
+
+:information_source: **Further references:**  Issue [#6447](https://github.com/ReactiveX/RxJava/issues/6447), PR [#6538](https://github.com/ReactiveX/RxJava/pull/6538)
 
 ## API signature changes
 
