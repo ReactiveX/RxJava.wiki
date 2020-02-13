@@ -783,6 +783,14 @@ A property of the `concatMap` operator is that the `mapper` function may be invo
 
 :information_source: **Further references:**  Issue [#6447](https://github.com/ReactiveX/RxJava/issues/6447), PR [#6538](https://github.com/ReactiveX/RxJava/pull/6538)
 
+### Schedulers.from fair mode
+
+By default, `Schedulers.from` executes work on the supplied `Executor` in an eager mode, running as many tasks as available. This can cause some unwanted lack of interleaving between these tasks and external tasks submitted to the same executor. To remedy the situation, a new mode and overload has been added so that the `Scheduler` returned by `Schedulers.from` runs tasks one by one, allowing other external tasks to be interleaved.
+
+- [`Schedulers.from(Executor, boolean, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/schedulers/Schedulers.html#from-java.util.concurrent.Executor-boolean-boolean-)
+
+:information_source: **Further references:**  Issue [#6696](https://github.com/ReactiveX/RxJava/issues/6447), Issue [#6697](https://github.com/ReactiveX/RxJava/issues/6697), PR [#6744](https://github.com/ReactiveX/RxJava/pull/6744)
+
 ## API signature changes
 
 ## API removals
