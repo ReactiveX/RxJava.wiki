@@ -849,6 +849,31 @@ The option, available in every other reactive type, to delay the errors optional
 
 :information_source: **Further references:**  Issue [#6863](https://github.com/ReactiveX/RxJava/issues/6863), PR [#6864](https://github.com/ReactiveX/RxJava/pull/6864)
 
+### onErrorComplete
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Completable`
+
+Upon an error, the sequence is completed (conditionally) instead of signaling the error.
+
+#### Flowable
+
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#onErrorComplete--)
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#onErrorComplete-io.reactivex.rxjava3.functions.Predicate-)
+
+#### Observable
+
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#onErrorComplete--)
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#onErrorComplete-io.reactivex.rxjava3.functions.Predicate-)
+
+
+#### Single
+
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#onErrorComplete--)
+- [`onErrorComplete()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#onErrorComplete-io.reactivex.rxjava3.functions.Predicate-)
+
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6867](https://github.com/ReactiveX/RxJava/pull/6867)
+
 ## API signature changes
 
 ## API removals
