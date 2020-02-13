@@ -17,6 +17,28 @@
 
 ## Maven coordinates
 
+RxJava 3 lives in the group [`io.reactivex.rxjava3`](https://search.maven.org/search?q=io.reactivex.rxjava3) with artifact ID [`rxjava`](https://search.maven.org/artifact/io.reactivex.rxjava3/rxjava). Official language/platform adaptors will also be located under the group [`io.reactivex.rxjava3`].
+
+The following examples demonstrate the typical import statements. Please consider the latest version and replace `3.0.0` with the numbers from the badge: [![Maven Central](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava/badge.svg)](https://maven-badges.herokuapp.com/maven-central/io.reactivex.rxjava3/rxjava)
+
+### Gradle import
+
+```groovy
+dependencies {
+  implementation 'io.reactivex.rxjava3:rxjava:3.0.0'
+}
+```
+
+### Maven import
+
+```xml
+<dependency>
+  <groupId>io.reactivex.rxjava3</groupId>
+  <artifactId>rxjava</artifactId>
+  <version>3.0.0</version>
+</dependency>
+```
+
 ## JavaDocs
 
 The documentation of the various components can be found at 
@@ -35,6 +57,25 @@ The documentation of the current snapshot is under
 
 
 ## Java 8
+
+For a long time, RxJava was limited to Java 6 API due to how Android was lagging behind in its runtime support. This changed with the upcoming Android Studio 4 previews where a process called [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar)) is able to turn many Java 7 and 8 features into Java 6 compatible ones transparently. 
+
+This allowed us to increase the baseline of RxJava to Java 8 and add official support for many Java 8 constructs:
+
+- `Stream`: use `java.util.stream.Stream` as a source or expose sequences as **blocking** `Stream`s.
+- Stream `Collector`s: aggregate items into collections specified by [standard transformations](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collector.html).
+- `Optional`: helps with the **non-null**ness requirement of RxJava
+- `CompletableFuture`: consume `CompletableFuture`s non-blockingly or expose single results as `CompletableFuture`s.
+- Use site non-null annotation: helps with some functional types be able to return null in specific circumstances.
+
+However, some features won't be supported:
+
+- `java.time.Duration`: would add a lot of overloads; can always be decomposed into the `time` + `unit` manually.
+- `java.util.function`: these can't throw `Throwable`s, overloads would create bloat and/or ambiguity
+
+<a name="#desugar"><a href="#desugar">⚠️</a> **Note on the internal Java 8 support**
+
+Due to the state of the Android Desugar tooling, as of writing this page, internals of pre-existing, non Java 8-related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
 
 ## Package structure
 
