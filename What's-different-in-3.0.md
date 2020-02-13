@@ -35,6 +35,8 @@
     - [blockingSubscribe](#blockingSubscribe)
     - [Maybe.delay with delayError](#maybedelay-with-delayerror)
     - [onErrorComplete](#onerrorcomplete)
+    - [Completable.onErrorResumeWith](#onerrorresumewith)
+    - [retryUntil](#retryuntil)
   - [API renames](#api-renames]
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
@@ -885,6 +887,18 @@ This operator (under the name `onErrorResumeNext` now renamed) was already avail
 - [`onErrorResumeWith(Completable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#onErrorResumeWith-io.reactivex.rxjava3.core.CompletableSource-)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6868](https://github.com/ReactiveX/RxJava/pull/6868)
+
+### retryUntil
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+The operator was missing from `Single` and `Completable`.
+
+- [`Single.retryUntil(BooleanSupplier)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#retryUntil-io.reactivex.rxjava3.functions.BooleanSupplier-)
+- [`Completable.retryUntil(BooleanSupplier)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#retryUntil-io.reactivex.rxjava3.functions.BooleanSupplier-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6869](https://github.com/ReactiveX/RxJava/pull/6869)
+
 
 ## API renames
 
