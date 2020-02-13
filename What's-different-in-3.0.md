@@ -17,7 +17,11 @@
   - [Parameter validation exception change](#parameter-validation-exception-change)
   - [From-callbacks upfront cancellation](#from-callbacks-upfront-cancellation)
 - [API changes](#api-changes)
+  - [Functional interfaces](#functional-interfaces)
+    - [Wider throws](#winder-throws)
   - [New Types](#new-types)
+    - [Supplier](#supplier)
+  - [API promotions](#api-promotions)
   - [API additions](#api-additions)
   - [API expansions](#api-expansions)
   - [API removals](#api-removals)
@@ -492,9 +496,38 @@ verify(run, never()).run();
 
 # API changes
 
+A major release gives the opportunity to clean up and improve the API surface by adding, changing or removing elements all across. With 3.x, there are several of such changes that require some explanations.
+
+## Functional interfaces
+
+RxJava 2.x introduced a custom set of functional interfaces in `io.reactivex.functions` so that use of the library is possible with the same types on Java 6 and Java 8. A secondary reason for such custom types is that the standard Java 8 function types do not support throwing any checked exceptions, which in itself can result in some inconvenience when using RxJava operators.
+
+Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible desugaring issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
+
+```java
+@FunctionalInterface
+interface Function<@NonNull T, @NonNull R> {
+    R apply(T t) throws Throwable;
+}
+```
+
+In addition, Java 8 allows declaring annotations on type argument and type argument use individually and thus all functional interfaces have received nullability annotations.
+
+:information_source: **Further references:** PR [#6840](https://github.com/ReactiveX/RxJava/pull/6840), PR [#6791](https://github.com/ReactiveX/RxJava/pull/6791), PR [#6795](https://github.com/ReactiveX/RxJava/pull/6795)
+
+### Wider throws
+
+:information_source: **Further references:** PR [#6511](https://github.com/ReactiveX/RxJava/pull/6511), PR [#6579](https://github.com/ReactiveX/RxJava/pull/6579)
+
 ## New Types
 
+### Supplier
+
+
+
 ## Moved components
+
+## API promotions
 
 ## API additions
 
