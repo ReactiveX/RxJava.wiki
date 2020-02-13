@@ -31,7 +31,6 @@
   - [API expansions](#api-expansions)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
-  - [Moved components](#moved-components)
 - [Miscellaneous](#miscellaneous)
 
 # Introduction
@@ -681,7 +680,7 @@ source.to(new FlowableConverter<Integer, Integer>() {
 
 ### Disposables
 
-Moving to Java 8 and Android's [desugaring]((https://developer.android.com/studio/preview/features#j8-desugar) tooling allows the use of static interface methods instead of separate factory classes. The support class `io.reactivex.disposables.Disposables` was a prime candidate for moving all of its methods into the `Disposable` interface itself (`io.reactivex.rxjava3.disposables.Disposable`).
+Moving to Java 8 and Android's [desugaring](https://developer.android.com/studio/preview/features#j8-desugar) tooling allows the use of static interface methods instead of separate factory classes. The support class `io.reactivex.disposables.Disposables` was a prime candidate for moving all of its methods into the `Disposable` interface itself (`io.reactivex.rxjava3.disposables.Disposable`).
 
 Uses of the factory methods:
 
