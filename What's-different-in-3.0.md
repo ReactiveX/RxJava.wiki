@@ -6,7 +6,8 @@
   - [Package structure](#package-structure)
 - [Behavior changes](#behavior-changes)
   - [Connectable source reset](#connectable-source-reset)
-  - [Flowable.publish pause](#flowable-publish-pause)
+  - [Flowable.publish pause](#flowablepublish-pause)
+  - [Processor.offer null-check](#processorflow-null-check)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -203,6 +204,33 @@ connectable.test().assertValueCount(150);
 ```
 
 :information_source: **Further references:** Issue [#5899](https://github.com/ReactiveX/RxJava/issues/5628), PR [#6519](https://github.com/ReactiveX/RxJava/pull/6519)
+
+## Processor.offer null-check
+
+Calling `PublishProcessor.offer()`, `BehaviorProcessor.offer()` or `MulticastProcessor.offer` with a null argument now throws a `NullPointerException` instead of signaling it via `onError` and thus terminating the processor. This now matches the behavior of the `onNext` method required by the [Reactive Streams specification](https://github.com/reactive-streams/reactive-streams-jvm#2.13).
+
+### offer-example
+
+```java
+PublishProcessor<Integer> pp = PublishProcessor.create();
+
+TestSubscriber<Integer> ts = pp.test();
+
+try {
+   pp.offer(null);
+} catch (NullPointerException expected) {
+}
+
+// no error received
+ts.assertEmpty();
+
+pp.offer(1);
+
+// consumers are still there to receive proper items
+ts.asssertValuesOnly(1);
+```
+
+:information_source: **Further references:** PR [#6799](https://github.com/ReactiveX/RxJava/pull/6799)
 
 # API changes
 
