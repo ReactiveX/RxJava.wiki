@@ -635,14 +635,12 @@ to the pledged binary compatibility of the library.
 
 From 3.x, the `as()` methods have been removed and the `to()` methods now each work with their respective `XConverter` interfaces (hosted in package `io.reactivex.rxjava3.core`):
 
-| Before | 3.x |
-|--|--|
-| `Flowable.to(Function<Flowable<T>, R>)` |  `Flowable.to(FlowableConverter<T, R>)` | 
-| `Observable.to(Function<Observable<T>, R>)` | `Observable.to(ObservableConverter<T, R>)` | 
-| `Maybe.to(Function<Flowable<T>, R>)` | `Maybe.to(MaybeConverter<T, R>)` | 
-| `Single.to(Function<Flowable<T>, R>)` | `Maybe.to(SingleConverter<T, R>)` | 
-| `Completable.to(Function<Completable, R>)` | `Completable.to(CompletableConverter<R>)` | 
-| `ParallelFlowable.to(Function<ParallelFlowable<T>, R)` | `ParallelFlowable.to(ParallelFlowableConverter<T, R>)` | 
+- `Flowable.to(Function<Flowable<T>, R>)` -> `Flowable.to(FlowableConverter<T, R>)`
+- `Observable.to(Function<Observable<T>, R>)` -> `Observable.to(ObservableConverter<T, R>)`
+- `Maybe.to(Function<Flowable<T>, R>)` -> `Maybe.to(MaybeConverter<T, R>)`
+- `Single.to(Function<Flowable<T>, R>)` -> `Maybe.to(SingleConverter<T, R>)`
+- `Completable.to(Function<Completable, R>)` -> `Completable.to(CompletableConverter<R>)`
+- `ParallelFlowable.to(Function<ParallelFlowable<T>, R)` -> `ParallelFlowable.to(ParallelFlowableConverter<T, R>)`
 
 If one was using these methods with a lambda expression, only a recompilation is needed:
 
@@ -674,6 +672,7 @@ source.to(new FlowableConverter<Integer, Integer>() {
 });
 ```
 
+:information_source: **Further references:**  Issue [#5654](https://github.com/ReactiveX/RxJava/pull/5654), PR [#6514](https://github.com/ReactiveX/RxJava/pull/6514)
 
 ## Moved components
 
