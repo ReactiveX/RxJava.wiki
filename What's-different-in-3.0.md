@@ -28,6 +28,11 @@
     - [DisposableContainer](#disposablecontainer)
   - [API promotions](#api-promotions)
   - [API additions](#api-additions)
+    - [replay with eagerTruncate](#replay-with-eagertruncate)
+    - [concatMap with Scheduler](#concatmap-with-scheduler)
+    - [Schedulers.from fair mode](#schedulersfrom-fair-mode)
+    - [blockingForEach with buffer size](#blockingforeach-with-buffer-size)
+    - [blockingSubscribe](#blockingSubscribe)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Miscellaneous](#miscellaneous)
@@ -735,7 +740,7 @@ The RxJava 2.2.x line has still a couple of [**experimental**](https://github.co
 
 ## API additions
 
-RxJava 3 received a considerable amount of new operators and methods across its API surface.
+RxJava 3 received a considerable amount of new operators and methods across its API surface. Brand new operators introduced are marked with ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) in their respective **Available in:** listings
 
 ### replay with eagerTruncate
 
@@ -790,6 +795,23 @@ By default, `Schedulers.from` executes work on the supplied `Executor` in an eag
 - [`Schedulers.from(Executor, boolean, boolean)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/schedulers/Schedulers.html#from-java.util.concurrent.Executor-boolean-boolean-)
 
 :information_source: **Further references:**  Issue [#6696](https://github.com/ReactiveX/RxJava/issues/6447), Issue [#6697](https://github.com/ReactiveX/RxJava/issues/6697), PR [#6744](https://github.com/ReactiveX/RxJava/pull/6744)
+
+### blockingForEach with buffer size
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+The underlying `blockingIterable` operator had already the option to specify the internal buffer size (and prefetch amounts), which is now exposed via new `blockingForEach` overloads
+
+- [`Flowable.blockingForEach(Consumer, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#blockingForEach-io.reactivex.rxjava3.functions.Consumer-int-)
+- [`Observable.blockingForEach(Consumer, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#blockingForEach-io.reactivex.rxjava3.functions.Consumer-int-)
+
+:information_source: **Further references:**  Issue [#6784](https://github.com/ReactiveX/RxJava/issues/6784), PR [#6800](https://github.com/ReactiveX/RxJava/pull/6800)
+
+### blockingSubscribe
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+For API consistency, the callback-based `blockingSubscribe` methods have been introduced to `Maybe`
 
 ## API signature changes
 
