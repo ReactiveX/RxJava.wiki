@@ -1116,6 +1116,34 @@ The method was ambiguous and/or inviting wrong usage in other languages. They ha
 
 :information_source: **Further references:**  Issue [#6551](https://github.com/ReactiveX/RxJava/issues/6551), PR [#6556](https://github.com/ReactiveX/RxJava/pull/6556)
 
+### zipIterable
+
+Renamed to be plain `zip` to match the naming convention with other operators (i.e., Iterable/Source versions are named plainly, array-versions receive an `Array` postfix).
+
+- [Flowable.zip()](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#zip-java.lang.Iterable-io.reactivex.rxjava3.functions.Function-)
+- [Observable.zip()](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#zip-java.lang.Iterable-io.reactivex.rxjava3.functions.Function-)
+
+:information_source: **Further references:** Issue [#6610](https://github.com/ReactiveX/RxJava/issues/6610), PR [#6638](https://github.com/ReactiveX/RxJava/pull/6638)
+
+### combineLatest with array argument
+
+Renamed to be plain `combineLatestArray` and `combineLatestArrayDelayError` to match the naming convention with other operators (i.e., Iterable/Source versions are named plainly, array-versions receive an `Array` postfix).
+
+- [`Flowable.combineLatestArray()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#combineLatestArray-org.reactivestreams.Publisher:A-io.reactivex.rxjava3.functions.Function-)
+- [`Flowable.combineLatestArrayDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#combineLatestArrayDelayError-org.reactivestreams.Publisher:A-io.reactivex.rxjava3.functions.Function-)
+- [`Observable.combineLatestArray()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#combineLatestArray-org.reactivestreams.Publisher:A-io.reactivex.rxjava3.functions.Function-)
+- [`Observable.combineLatestArrayDelayError()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#combineLatestArrayDelayError-io.reactivex.rxjava3.core.ObservableSource:A-io.reactivex.rxjava3.functions.Function-)
+
+:information_source: **Further references:** Issue [#6820](https://github.com/ReactiveX/RxJava/issues/6820), PR [#6640](https://github.com/ReactiveX/RxJava/pull/6640), PR [#6838](https://github.com/ReactiveX/RxJava/pull/6838)
+
+### Single.equals
+
+Renamed to `sequenceEqual` to match the naming in the other reactive classes.
+
+- [`sequenceEqual(SingleSource, SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#sequenceEqual-io.reactivex.rxjava3.core.SingleSource-io.reactivex.rxjava3.core.SingleSource-)
+
+:information_source: **Further references:** Issue [#6854](https://github.com/ReactiveX/RxJava/issues/6854), PR [#6856](https://github.com/ReactiveX/RxJava/pull/6856)
+
 ## API signature changes
 
 ## API removals
