@@ -1058,7 +1058,7 @@ Added varios concatMap-based transformations between `Maybe`, `Single` and `Comp
 
 **Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
 
-The delayError variants of the `concat` operator was missing across.
+The delayError variants of the `concat` operator were missing across.
 
 #### Maybe
 
@@ -1089,6 +1089,70 @@ The delayError variants of the `concat` operator was missing across.
 ## API signature changes
 
 ## API removals
+
+### getValues (hot sources)
+
+The `getValue()` and `getValues(T[])` methods were a remnant from a time where `Subject` and `FlowableProcessor` was unifying all state peeking methods for every kind of subject/processor. These have been marked as `@Deprecated` in 2.x and are now removed from 3.x. They can be trivially replaced with `getValue()` if necessary, for example:
+
+```java
+Object value = subject.getValue();
+if (value == null) {
+   return new Object[1];
+}
+return new Object[] { value };
+```
+
+:information_source: **Further references:**  Issue [#5622](https://github.com/ReactiveX/RxJava/issues/5622), PR [#6516](https://github.com/ReactiveX/RxJava/pull/6516)
+
+### Maybe.toSingle(T)
+
+Use [`Maybe.defaultIfEmpty(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#defaultIfEmpty-T-) instead.
+
+:information_source: **Further references:**  PR [#6517](https://github.com/ReactiveX/RxJava/pull/6517)
+
+### subscribe(4 arguments)
+
+Removed from `Flowable` and `Observable`. The 4th argument, the `Subscription`/`Disposable` callback, was more or less useless. Use `Flowable.doOnSubscribe()` and `Observable.doOnSubscribe()` instead. instead.
+
+:information_source: **Further references:**  PR [#6517](https://github.com/ReactiveX/RxJava/pull/6517)
+
+### Single.toCompletable()
+
+Using a better terminology instead: [`ignoreElement()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#ignoreElement--).
+
+:information_source: **Further references:**  PR [#6517](https://github.com/ReactiveX/RxJava/pull/6517)
+
+### Completable.blockingGet()
+
+The behavior and signature was confusing (i.e., returning `null` or a `Throwable`). Use `blockingAwait()` instead.
+
+:information_source: **Further references:**  PR [#6517](https://github.com/ReactiveX/RxJava/pull/6517)
+
+### test support methods
+
+Based on user feedback, the following methods have been removed from `TestSubscriber` and `TestObserver` respectively due to being less useful outside testing RxJava itself:
+
+- `assertErrorMessage`
+- assertFailure(Predicate, T...)
+assertFailureAndMessage
+assertNever(Predicate)
+assertNever(T)
+assertNoTimeout
+assertNotSubscribed
+assertNotTerminated
+assertSubscribed
+assertTerminated
+assertTimeout
+assertValueSequenceOnly
+assertValueSet
+assertValueSetOnly
+awaitCount(int, Runnable)
+awaitCount(int, Runnable, long)
+awaitTerminalEvent
+awaitTerminalEvent(long TimeUnit)
+clearTimeout
+
+:information_source: **Further references:**  Issue [#6153](https://github.com/ReactiveX/RxJava/issues/5622), PR [#6526](https://github.com/ReactiveX/RxJava/pull/6526)
 
 # Miscellaneous
 
