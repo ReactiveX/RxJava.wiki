@@ -40,6 +40,7 @@
     - [switchOnNext](#switchonnext)
     - [Maybe.dematerialize](#maybedematerialize)
     - [from conversions](#from-conversions)
+    - [timestamp and timeInterval](#timestamp-and-timeinterval)
   - [Java 8 additions](#java-8-additions)
   - [API renames](#api-renames]
   - [API signature changes](#api-signature-changes)
@@ -964,11 +965,41 @@ Operator | F | O | M | S | C |
 - [`fromObservable(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromObservable-io.reactivex.rxjava3.core.ObservableSource-)
 - [`fromPublisher(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromPublisher-org.reactivestreams.Publisher-)
 
-#### Maybe
+#### Single
 
 - [`fromMaybe(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#fromMaybe-io.reactivex.rxjava3.core.MaybeSource-)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6873](https://github.com/ReactiveX/RxJava/pull/6873)
+
+### timestamp and timeInterval
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+These operators were already available for `Flowable` and `Observable`.
+
+#### Maybe
+
+- [`timeInterval()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timeInterval--)
+- [`timeInterval(TimeUnit)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timeInterval-java.util.concurrent.TimeUnit-)
+- [`timeInterval(Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timeInterval-io.reactivex.rxjava3.core.Scheduler-)
+- [`timeInterval(TimeUnit, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timeInterval-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-)
+- [`timestamp()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timestamp--)
+- [`timestamp(TimeUnit)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timestamp-java.util.concurrent.TimeUnit-)
+- [`timestamp(Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timestamp-io.reactivex.rxjava3.core.Scheduler-)
+- [`timestamp(TimeUnit, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#timestamp-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-)
+
+#### Single
+
+- [`timeInterval()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timeInterval--)
+- [`timeInterval(TimeUnit)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timeInterval-java.util.concurrent.TimeUnit-)
+- [`timeInterval(Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timeInterval-io.reactivex.rxjava3.core.Scheduler-)
+- [`timeInterval(TimeUnit, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timeInterval-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-)
+- [`timestamp()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timestamp--)
+- [`timestamp(TimeUnit)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timestamp-java.util.concurrent.TimeUnit-)
+- [`timestamp(Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timestamp-io.reactivex.rxjava3.core.Scheduler-)
+- [`timestamp(TimeUnit, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#timestamp-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6873](https://github.com/ReactiveX/RxJava/pull/6874)
 
 ## Java 8 additions
 
