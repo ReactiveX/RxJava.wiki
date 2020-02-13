@@ -709,29 +709,29 @@ The RxJava 2.2.x line has still a couple of [**experimental**](https://github.co
 
 ### Flowable promotions
 
-- `dematerialize(Function)`
+- [`dematerialize(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#dematerialize-io.reactivex.rxjava3.functions.Function-)
 
 ### Observable promotions
 
-- `dematerialize(Function)`
+- [`dematerialize(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#dematerialize-io.reactivex.rxjava3.functions.Function-)
 
 ### Maybe promotions
 
-- `doOnTerminate(Action)`
-- `materialize()`
+- [`doOnTerminate(Action)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#doOnTerminate-io.reactivex.rxjava3.functions.Action-)
+- [`materialize()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#materialize--)
 
 ### Single promotions
 
-- `dematerialize(Function)`
-- `materialize()`
+- [`dematerialize(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#dematerialize-io.reactivex.rxjava3.functions.Function-)
+- [`materialize()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#materialize--)
 
 ### Completable promotions
 
-- `delaySubscription(long, TimeUnit)`
-- `delaySubscription(long, TimeUnit, Scheduler)`
-- `materialize()`
+- [`delaySubscription(long, TimeUnit)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#delaySubscription-long-java.util.concurrent.TimeUnit-)
+- [`delaySubscription(long, TimeUnit, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#delaySubscription-long-java.util.concurrent.TimeUnit-io.reactivex.rxjava3.core.Scheduler-)
+- [`materialize()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#materialize--)
 
-:information_source: **Further references:**  Issue [#6537](https://github.com/ReactiveX/RxJava/issues/6537)
+:information_source: **Further references:**  PR [#6537](https://github.com/ReactiveX/RxJava/pull/6537)
 
 ## API additions
 
@@ -773,9 +773,13 @@ A property of the `concatMap` operator is that the `mapper` function may be invo
 
 #### Flowable
 
-
+- [`concatMap(Function, int, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMap-io.reactivex.rxjava3.functions.Function-int-io.reactivex.rxjava3.core.Scheduler-)
+- [`concatMapDelayError(Function, int, boolean, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-io.reactivex.rxjava3.core.Scheduler-)
 
 #### Observable
+
+- [`concatMap(Function, int, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMap-io.reactivex.rxjava3.functions.Function-int-io.reactivex.rxjava3.core.Scheduler-)
+- [`concatMapDelayError(Function, int, boolean, Scheduler)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMapDelayError-io.reactivex.rxjava3.functions.Function-boolean-int-io.reactivex.rxjava3.core.Scheduler-)
 
 :information_source: **Further references:**  Issue [#6447](https://github.com/ReactiveX/RxJava/issues/6447), PR [#6538](https://github.com/ReactiveX/RxJava/pull/6538)
 
