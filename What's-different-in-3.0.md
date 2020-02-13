@@ -34,6 +34,8 @@
     - [blockingForEach with buffer size](#blockingforeach-with-buffer-size)
     - [blockingSubscribe](#blockingSubscribe)
     - [Maybe.delay with delayError](#maybedelay-with-delayerror)
+    - [onErrorComplete](#onerrorcomplete)
+  - [API renames](#api-renames]
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Miscellaneous](#miscellaneous)
@@ -873,6 +875,18 @@ Upon an error, the sequence is completed (conditionally) instead of signaling th
 
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6867](https://github.com/ReactiveX/RxJava/pull/6867)
+
+### Completable.onErrorResumeWith
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+This operator (under the name `onErrorResumeNext` now renamed) was already available everywhere else and was accidentally left out of `Completable`.
+
+- [`onErrorResumeWith(Completable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#onErrorResumeWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6868](https://github.com/ReactiveX/RxJava/pull/6868)
+
+## API renames
 
 ## API signature changes
 
