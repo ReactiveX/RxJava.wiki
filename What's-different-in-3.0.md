@@ -1297,7 +1297,7 @@ connectable.connect();
 
 :information_source: **Further references:** PR [#6539](https://github.com/ReactiveX/RxJava/pull/6539)
 
-### deserialize()
+### dematerialize()
 
 The `Flowable.dematerialize()` and `Observable.dematerialize()` were inherently type-unsafe and have been removed. In Rx.NET, the extension methods allowed `dematerialize()` to be applied to `Observable<Notification<T>>` only, but there is no way for doing it in Java as it has no extension methods and one can't restrict a method to appear only with a certain type argument scheme.
 
