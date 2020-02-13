@@ -15,6 +15,7 @@
   - [Window abandonment in window](#window-abandonment-in-window)
   - [CompositeException cause generation](#compositeexception-cause-generation)
   - [Parameter validation exception change](#parameter-validation-exception-change)
+  - [From-callbacks upfront cancellation](#from-callbacks-upfront-cancellation)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -339,6 +340,8 @@ With 3.x, the behavior of `groupBy` has been changed so that when it emits a gro
 
 Synchronous subscription means the following flow setups **will cause abandonment** and possibly group re-creation:
 
+### groupBy abandonment example
+
 ```java
 // observeOn creates a time gap between group emission
 // and subscription
@@ -371,6 +374,8 @@ This latter can happen when groups are merged together with `flatMap` where the 
 
 Since RxJava is non-blocking, such silent hangs are really difficult to detect and diagnose (i.e., no thread is apparently blocking in `groupBy` or `flatMap`). Therefore, 3.x changed the behavior of `groupBy` so that if the immediate downstream is unable to receive a new group, the sequence terminates with `MissingBackpressureException`:
 
+### groupBy backpressure example
+
 ```java
 Flowable.range(1, 1000)
 .groupBy(v -> v)
@@ -400,6 +405,8 @@ However, in 2.x, there is nothing forcing the consumption of the inner sources a
 With 3.x, the behavior of all `window` operators has been changed so that when it emits a group, the downstream has to subscribe to it synchronously. Otherwise, the window is considered "abandoned" and terminated. This way, abandoned windows won't prevent the cancellation of the original source. If a late consumer still subscribes to the window, the item that triggered the window creation *may be* still available.
 
 Synchronous subscription means the following flow setups **will cause abandonment**:
+
+### window abandonment example
 
 ```java
 // observeOn creates a time gap between window emission
@@ -431,6 +438,8 @@ In 1.x and 2.x, calling the `CompositeException.getCause()` method resulted in a
 
 With 3.x, the method constructs a cause exception that when asked for a stacktrace, generates an output without touching the aggregated exceptions (which is IDE friendly and should be navigable):
 
+### stacktrace example
+
 ```
 Multiple exceptions (2)
 |-- io.reactivex.rxjava3.exceptions.TestException: ex3
@@ -461,6 +470,25 @@ Some standard operators in 2.x throw `IndexOutOfBoundsException` when the respec
 - `takeLastTimed`
 
 :information_source: **Further references:** PR [#6831](https://github.com/ReactiveX/RxJava/pull/6831), PR [#6835](https://github.com/ReactiveX/RxJava/pull/6835)
+
+## From-callbacks upfront cancellation
+
+In 2.x, cancelling sequences created via `fromRunnable` and `fromAction` were inconsistent with other `fromX` sequences when the downstream cancelled/disposed the sequence immediately.
+
+In 3.x, such upfront cancellation will not execute the given callback.
+
+### from callback example
+
+```java
+Runnable run = mock(Runnable.class);
+
+Completable.fromRunnable(run)
+.test(true); // cancel upfront
+
+verify(run, never()).run();
+```
+
+:information_source: **Further references:** PR [#6873](https://github.com/ReactiveX/RxJava/pull/6873)
 
 # API changes
 
