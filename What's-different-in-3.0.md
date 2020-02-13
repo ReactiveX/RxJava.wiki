@@ -40,6 +40,7 @@
     - [switchOnNext](#switchonnext)
     - [Maybe.dematerialize](#maybedematerialize)
     - [from conversions](#from-conversions)
+  - [Java 8 additions](#java-8-additions)
   - [API renames](#api-renames]
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
@@ -941,7 +942,35 @@ Operator | F | O | M | S | C |
 <a name='fromRunnable'></a>`fromRunnable`|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)|![absent](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) <sup title='Never empty.'>([23](https://github.com/ReactiveX/RxJava/wiki/Operator-Matrix#notes-23))</sup>|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)|
 <a name='fromSingle'></a>`fromSingle`|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)|![absent](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) <sup title='Use wrap().'>([73](https://github.com/ReactiveX/RxJava/wiki/Operator-Matrix#notes-73))</sup>|![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)|
 
+#### Flowable
+
+- [`fromAction(Action)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromAction-io.reactivex.rxjava3.functions.Action-)
+- [`fromCompletable(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromCompletable-io.reactivex.rxjava3.core.CompletableSource-)
+- [`fromMaybe(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromMaybe-io.reactivex.rxjava3.core.MaybeSource-)
+- [`fromObservable(ObservableSource, BackpressureStrategy)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromObservable-io.reactivex.rxjava3.core.ObservableSource-io.reactivex.rxjava3.core.BackpressureStrategy-)
+- [`fromRunnable(Runnable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromRunnable-java.lang.Runnable-)
+- [`fromSingle(Runnable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromSingle-io.reactivex.rxjava3.core.SingleSource-)
+
+#### Observable
+
+- [`fromAction(Action)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromAction-io.reactivex.rxjava3.functions.Action-)
+- [`fromCompletable(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromCompletable-io.reactivex.rxjava3.core.CompletableSource-)
+- [`fromMaybe(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromMaybe-io.reactivex.rxjava3.core.MaybeSource-)
+- [`fromRunnable(Runnable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromRunnable-java.lang.Runnable-)
+- [`fromSingle(Runnable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromSingle-io.reactivex.rxjava3.core.SingleSource-)
+
+#### Maybe
+
+- [`fromObservable(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromObservable-io.reactivex.rxjava3.core.ObservableSource-)
+- [`fromPublisher(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromPublisher-org.reactivestreams.Publisher-)
+
+#### Maybe
+
+- [`fromMaybe(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#fromMaybe-io.reactivex.rxjava3.core.MaybeSource-)
+
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6873](https://github.com/ReactiveX/RxJava/pull/6873)
+
+## Java 8 additions
 
 ## API renames
 
