@@ -1200,6 +1200,24 @@ source.buffer(Observable.defer(supplier).take(1).repeat())
 
 :information_source: **Further references:** Issue [#6555](https://github.com/ReactiveX/RxJava/issues/6555), PR [#6564](https://github.com/ReactiveX/RxJava/pull/6564)
 
+### combineLatest with varags
+
+Both the vararg overloaded versions of `combineLatest` and `combineLatestDelayError` were awkward to use from other JVM languages and have been removed. Use `combineLatestArray` and `combineLatestArrayDelayError` instead.
+
+:information_source: **Further references:** Issue [#6634](https://github.com/ReactiveX/RxJava/issues/6634), PR [#6635](https://github.com/ReactiveX/RxJava/pull/6635)
+
+### zip with nested source
+
+Zip requires a known number of sources to work with. These overloads were just collecting up the inner sources for another overload. Removed from both `Flowable` and `Observable`. They can be emulated via composition:
+
+```java
+Observable<Observable<Integer>> sources = ...
+
+sources.toList().flatMapObservable(list -> Observable.zip(list, zipper));
+```
+
+:information_source: **Further references:** PR [#6638](https://github.com/ReactiveX/RxJava/pull/6638)
+
 # Miscellaneous
 
 ## Changelog of the individual release candidates
