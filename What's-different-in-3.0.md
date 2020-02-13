@@ -42,8 +42,10 @@
     - [from conversions](#from-conversions)
     - [timestamp and timeInterval](#timestamp-and-timeinterval)
     - [toFuture](#tofuture)
+    - [ofType](#oftype)
+    - [doOnLifecycle](#doonlifecycle)
   - [Java 8 additions](#java-8-additions)
-  - [API renames](#api-renames]
+  - [API renames](#api-renames)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Miscellaneous](#miscellaneous)
@@ -1012,6 +1014,29 @@ This operator was already available elsewhere, now added to `Maybe` and `Complet
 - [`Completable.toFuture()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#toFuture--)
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6875](https://github.com/ReactiveX/RxJava/pull/6875)
+
+### ofType
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+This operator was already available in `Flowable` and `Observable`, now added to `Maybe` and `Single`.
+
+- [`Maybe.ofType(Class)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#ofType-java.lang.Class-)
+- [`Single.ofType(Class)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#ofType-java.lang.Class-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6876](https://github.com/ReactiveX/RxJava/pull/6876)
+
+### doOnLifecycle
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+This operator was already available in `Flowable` and `Observable`, now added to `Maybe`, `Single` and `Completable`.
+
+- [`Maybe.doOnLifecycle()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#doOnLifecycle-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Action-)
+- [`Single.doOnLifecycle()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#doOnLifecycle-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Action-)
+- [`Completable.doOnLifecycle()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#doOnLifecycle-io.reactivex.rxjava3.functions.Consumer-io.reactivex.rxjava3.functions.Action-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6877](https://github.com/ReactiveX/RxJava/pull/6877)
 
 ## Java 8 additions
 
