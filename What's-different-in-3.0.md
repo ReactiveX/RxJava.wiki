@@ -14,6 +14,7 @@
   - [Backpressure in groupBy](#backpressure-in-groupby)
   - [Window abandonment in window](#window-abandonment-in-window)
   - [CompositeException cause generation](#compositeexception-cause-generation)
+  - [Parameter validation exception change](#parameter-validation-exception-change)
 - [API changes](#api-changes)
   - [New Types](#new-types)
   - [API additions](#api-additions)
@@ -448,7 +449,18 @@ Multiple exceptions (2)
 
 ![image](https://user-images.githubusercontent.com/1269832/70315342-a9308600-1819-11ea-81d2-b56694dbd9e8.png)
 
-:information_source: **Further references:** Issue[#6747](https://github.com/ReactiveX/RxJava/pull/6747), PR [#6748](https://github.com/ReactiveX/RxJava/pull/6748)
+:information_source: **Further references:** Issue [#6747](https://github.com/ReactiveX/RxJava/pull/6747), PR [#6748](https://github.com/ReactiveX/RxJava/pull/6748)
+
+## Parameter validation exception change
+
+Some standard operators in 2.x throw `IndexOutOfBoundsException` when the respective argument was invalid. For consistency with other parameter validation exceptions, the following operators now throw `IllegalArgumentException` instead:
+
+- `skip`
+- `skipLast`
+- `takeLast`
+- `takeLastTimed`
+
+:information_source: **Further references:** PR [#6831](https://github.com/ReactiveX/RxJava/pull/6831), PR [#6835](https://github.com/ReactiveX/RxJava/pull/6835)
 
 # API changes
 
@@ -464,3 +476,15 @@ Multiple exceptions (2)
 
 # Miscellaneous
 
+## Changelog of the individual release candidates
+
+- [3.0.0-RC0](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC0)
+- [3.0.0-RC1](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC1)
+- [3.0.0-RC2](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC2)
+- [3.0.0-RC3](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC3)
+- [3.0.0-RC4](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC4)
+- [3.0.0-RC5](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC5)
+- [3.0.0-RC6](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC6)
+- [3.0.0-RC7](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC7)
+- [3.0.0-RC8](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC8)
+- [3.0.0-RC9](https://github.com/ReactiveX/RxJava/releases/tag/v3.0.0-RC9)
