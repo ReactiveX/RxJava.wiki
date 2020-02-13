@@ -175,7 +175,11 @@ ts.assertEmpty();
 ts.cancel();
 
 // console prints 
-// io.reactivex.rxjava3.exceptions.UndeliverableException: java.io.IOException
+// io.reactivex.rxjava3.exceptions.UndeliverableException: The exception could not be delivered to 
+// the consumer because it has already canceled/disposed the flow or the exception has nowhere to 
+// go to begin with. Further reading: 
+// https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0#error-handling 
+// | java.io.IOException
 ```
 
 
@@ -205,13 +209,20 @@ connectable.connect();
 Thread.sleep(2000);
 
 // late consumers now will receive a terminal event
-connectable.subscribe(item -> { }, error -> { }, () -> System.out.println("Done!"));
+connectable.subscribe(
+    item -> { }, 
+    error -> { }, 
+    () -> System.out.println("Done!"));
 
 // reset the connectable to appear fresh again
 connectable.reset();
 
 // fresh consumers, they will also be ready to receive
-connectable.subscribe(System.out::println, error -> { }, () -> System.out.println("Done!"));
+connectable.subscribe(
+    System.out::println, 
+    error -> { }, 
+    () -> System.out.println("Done!")
+);
 
 // connect, the fresh consumer now gets the new items
 connectable.connect();
@@ -246,7 +257,8 @@ connectable.reset();
 connectable.subscribe(
     System.out::println, 
     error -> { }, 
-    () -> System.out.println("Done!"));
+    () -> System.out.println("Done!")
+);
 
 // connect, the fresh consumer now gets the new items
 connectable.connect();
