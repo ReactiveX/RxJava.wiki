@@ -1086,6 +1086,24 @@ The delayError variants of the `concat` operator were missing across.
 
 ## API renames
 
+### startWith
+
+The method was ambiguous and/or inviting wrong usage in other languages. They have now been renamed to `startWithArray`, `startWithIterable` and `startWithItem`:
+
+#### Flowable
+
+- [`startWithArray`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWithArray-T...-)
+- [`startWithItem`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWithItem-T-)
+- [`startWithIterable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWithIterable-java.lang.Iterable-)
+
+#### Observable
+
+- [`startWithArray`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWithArray-T...-)
+- [`startWithItem`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWithItem-T-)
+- [`startWithIterable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWithIterable-java.lang.Iterable-)
+
+:information_source: **Further references:**  Issue [#6122](https://github.com/ReactiveX/RxJava/issues/6122), PR [##6530](https://github.com/ReactiveX/RxJava/pull/#6530)
+
 ## API signature changes
 
 ## API removals
