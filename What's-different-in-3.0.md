@@ -1232,7 +1232,7 @@ With the new type [`io.reactivex.rxjava3.functions.Supplier`](#supplier) comes a
 The operator was already available in `Flowable` and `Observable`, now added to `ParallelFlowable`.
 
 - [`flatMapIterable(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapIterable-io.reactivex.rxjava3.functions.Function-)
-- [`flatMapIterable(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
+- [`flatMapIterable(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapIterable-io.reactivex.rxjava3.functions.Function-int-)
 
 ### flatMapIterable example
 
@@ -1565,7 +1565,6 @@ Maps each upstream item to a `java.util.stream.Stream` and emits those inner ite
 - [`Flowable.flatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
 - [`Observable.concatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-)
 - [`Observable.flatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-)
-http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-
 - [`ParallelFlowable.flatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-)
 - [`ParallelFlowable.flatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
 
