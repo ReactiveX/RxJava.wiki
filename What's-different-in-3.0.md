@@ -1225,6 +1225,26 @@ With the new type [`io.reactivex.rxjava3.functions.Supplier`](#supplier) comes a
 
 :information_source: **Further references:** PR [#6529](https://github.com/ReactiveX/RxJava/pull/6529)
 
+### ParallelFlowable.flatMapIterable
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`<br>![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `ParallelFlowable`
+
+The operator was already available in `Flowable` and `Observable`, now added to `ParallelFlowable`.
+
+- [`flatMapIterable(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapIterable-io.reactivex.rxjava3.functions.Function-)
+- [`flatMapIterable(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
+
+### flatMapIterable example
+
+```java
+Flowable.range(1, 10)
+.parallel()
+.runOn(Schedulers.computation())
+.flatMapIterable(v -> Arrays.asList(v, v + 1));
+```
+
+:information_source: **Further references:**  PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
+
 ## Java 8 additions
 
 Now that the API baseline is set to Java 8, RxJava can now support the new types of Java 8 directly, without the need of an external library (such as the [RxJavaJdk8Interop](https://github.com/akarnokd/RxJavaJdk8Interop#rxjavajdk8interop) library, now discontinued).
@@ -1232,6 +1252,25 @@ Now that the API baseline is set to Java 8, RxJava can now support the new types
 :warning: Note that the Android [desugar](https://developer.android.com/studio/preview/features#j8-desugar) may not support all Java 8 APIs for all target possible Android API levels, however, their mere existence in the RxJava class files should not cause any trouble.
 
 ### Java 8 functional interfaces
+
+:warning: RxJava 3 doesn't support working with Java 8 functional interfaces directly because it prefers its own custom set of functional interfaces with wider range of platform support and exception handling.
+
+However, Java 8 has language support for a relatively convenient way to convert a Java 8 functional interface to its RxJava 3 equivalent via method handles:
+
+```java
+java.util.function.Function<Integer, Integer> f = a -> a + 1;
+
+Flowable.range(1, 10)
+.map(f::apply)
+;
+
+// or
+io.reactivex.rxjava3.functions.Function<Integer, Integer> f2 = f::apply;
+```
+
+Unfortunately, the reverse direction is not possible because Java 8's functional interfaces do not allow throwing a checked exception.
+
+In general, the distinction between the two sets of interfaces shouldn't be a practical problem because, unlike Java 8's `java.util.Collectors`, there is no repository of pre-made functional interface implementations out there that would require more direct support from RxJava. 
 
 ### fromOptional
 
@@ -1264,6 +1303,8 @@ Maybe<Integer> maybe = Flowable.fromOptional(Optional.ofNullable(valueMaybeNull)
 Turns a `java.util.stream.Stream` into a `Flowable` or `Observable` and emits its items to consumers.
 
 :bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is good way to expose it as `Maybe`, `Single` or `Completable`.
+
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
 
 - [`Flowable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromStream-java.util.stream.Stream-)
 - [`Observable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromStream-java.util.stream.Stream-)
@@ -1379,7 +1420,7 @@ Expose the first, only or very last item of a `Flowable` or `Observable` as a `j
 
 :bulb: For `Maybe`, `Single` and `Completable`, the equivalent operator is called [`toCompletionStage`](#tocompletionstage).
 
-:bulb: Since a sequence can be empty, there are two variants to these methods: one that takes a default value for such an empty source and one that signals a `NoSuchElementException` via the returned `CompletionStage`. These latter methods have the [OrError](#firstorerror-singleorerror-lastorerror) in their method name.
+:bulb: Since a sequence can be empty, there are two variants to these methods: one that takes a default value for such an empty source and one that signals a `NoSuchElementException` via the returned `CompletionStage`. These latter methods have the [OrError](#firstorerrorstage-singleorerrorstage-lastorerrorstage) in their method name.
 
 - [`Flowable.firstStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#firstStage-T-)
 - [`Flowable.singleStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#singleStage-T-)
@@ -1504,6 +1545,75 @@ try (Stream stream = Flowable.range(1, 10)
 ```
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6779](https://github.com/ReactiveX/RxJava/pull/6779), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+### flatMapStream, concatMapStream
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`<br>
+![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `ParallelFlowable`
+
+Maps each upstream item to a `java.util.stream.Stream` and emits those inner items, in sequence, non-overlappingly to the downstream.
+
+:bulb: `flatMapStream` and `concatMapStream` are essentially the same operator because consuming a `Stream` is a sequential (and perhaps blocking) operation, thus there is no way two or more distinct `Stream`s could get interleaved.
+
+:bulb: Since a `Stream` can be exposed as both backpressure-supporting `Flowable` or a backpressure-unsupporting `Observable`, the equivalent operators for `Maybe` and `Single` are called [`flattenStreamAsFlowable` and `flattenStreamAsObservable`](#flattenstreamasflowable-flattenstreamasobservable).
+
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
+
+- [`Flowable.concatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-)
+- [`Flowable.concatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-int-)
+- [`Flowable.flatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-)
+- [`Flowable.flatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
+- [`Observable.concatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-)
+- [`Observable.flatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-)
+http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-
+- [`ParallelFlowable.flatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-)
+- [`ParallelFlowable.flatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#flatMapStream-io.reactivex.rxjava3.functions.Function-int-)
+
+#### flatMapStream example
+
+```java
+Flowable.range(1, 10)
+   .flatMapStream(v -> Arrays.asList(v, v + 1).stream());
+
+Observable.range(1, 10)
+   .concatMapStream(v -> Arrays.asList(v, v + 1).stream());
+
+Flowable.range(1, 10)
+    .parallel()
+    .runOn(Schedulers.computation())
+    .flatMapStream(v -> Arrays.asList(v, v + 1).stream());
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6779](https://github.com/ReactiveX/RxJava/pull/6779), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797), PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
+
+### flattenStreamAsFlowable, flattenStreamAsObservable
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Maps success item into a `java.util.stream.Stream` and emits those inner items.
+
+:bulb: The equivalent operator is called [`flatMapStream`](#flatmapstream-concatmapstream) in `Flowable`, `Observable` and `ParallelFlowable`.
+
+:bulb: There is no `flattenStreamAs` in `Completable` because it is always empty and there is nothing to map.
+
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
+
+- [`Maybe.flattenStreamAsFlowable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#flattenStreamAsFlowable-io.reactivex.rxjava3.functions.Function-)
+- [`Maybe.flattenStreamAsObservable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#flattenStreamAsObservable-io.reactivex.rxjava3.functions.Function-)
+- [`Single.flattenStreamAsFlowable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#flattenStreamAsFlowable-io.reactivex.rxjava3.functions.Function-)
+- [`Single.flattenStreamAsObservable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#flattenStreamAsObservable-io.reactivex.rxjava3.functions.Function-)
+
+#### flattenStreamAs example
+
+```java
+Flowable<Integer> f = Maybe.just(1)
+.flattenStreamAsFlowable(v -> Arrays.asList(v, v + 1).stream());
+
+Observable<Integer> o = Single.just(2)
+.flattenStreamAsObservable(v -> IntStream.range(v, v + 10).boxed());
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6805](https://github.com/ReactiveX/RxJava/pull/6805)
 
 ## API renames
 
