@@ -92,7 +92,7 @@ The documentation of the current snapshot is under
 
 ## Java 8
 
-For a long time, RxJava was limited to Java 6 API due to how Android was lagging behind in its runtime support. This changed with the upcoming Android Studio 4 previews where a process called [desugaring](https://developer.android.com/studio/preview/features#j8-desugar)) is able to turn many Java 7 and 8 features into Java 6 compatible ones transparently. 
+For a long time, RxJava was limited to Java 6 API due to how Android was lagging behind in its runtime support. This changed with the upcoming Android Studio 4 previews where a process called [desugaring](https://developer.android.com/studio/preview/features#j8-desugar) is able to turn many Java 7 and 8 features into Java 6 compatible ones transparently. 
 
 This allowed us to increase the baseline of RxJava to Java 8 and add official support for many Java 8 constructs:
 
@@ -1924,6 +1924,68 @@ This overload had no effect because there is no buffering happening inside the o
 :information_source: **Further references:** Issue [#6828](https://github.com/ReactiveX/RxJava/issues/6828), PR [#6837](https://github.com/ReactiveX/RxJava/pull/6837)
 
 # Interoperation
+
+## Reactive Streams
+
+RxJava 3 still follows the Reactive Streams specification and as such, the `io.reactivex.rxjava3.core.Flowable` is a compatible source for any 3rd party solution accepting an `org.reactivestreams.Publisher` as input.
+
+`Flowable` can also wrap any such `org.reactivestreams.Publisher` in return.
+
+:information_source: Note that it is possible to interface RxJava's 2.x `Flowable` and 3.x `Flowable` this way, however, due to the specification requirements, this involves extra overhead. Instead, one should use a [dedicated interoperation library](#rxjava-2x).
+
+## RxJava 1.x
+
+RxJava is more than 7 years old at this moment and many users are still stuck with 3rd party tools or libraries only supporting the RxJava 1 line.
+
+To help with the situation, and also help with a gradual migration from 1.x to 3.x, an external interop library is provided:
+
+https://github.com/akarnokd/RxJavaInterop#rxjavainterop
+
+## RxJava 2.x
+
+Migration from 2.x to 3.x could also be cumbersome as well as difficult, because the 2.x line also amassed an ecosystem of tools and libraries of its own, which may take time to provide a native 3.x versions.
+
+RxJava 3.x was structured, both in code and in Maven coordinates, to allow the existence of both 2.x and 3.x code side by side (or even have all 3 major versions at once).
+
+There is a limited interoperation between the `Flowable`s through the Reactive Streams `Publisher` interface (although not recommended due to extra overheads), however, there is no direct way for a 2.x `Observable` to talk to a 3.x `Observable` as they are completely separate types.
+
+To help with the situation, and also help with a gradual migration from 2.x to 3.x, an external interop library is provided:
+
+https://github.com/akarnokd/RxJavaBridge#rxjavabridge
+
+## Java 9
+
+The move to a Java 8 baseline was enabled by Android's improved (and upcoming) [desugaring](https://developer.android.com/studio/preview/features#j8-desugar) toolset.
+
+Unfortunately, there was no indication if and when this tooling would support Java 9, more specifically, the `java.util.concurrent.Flow` interfaces imported and standardized from the 3rd party Reactive Streams specification.
+
+There is a semi-hidden `org.reactivestreams.FlowAdapter` class in the Reactive Streams library that could be used for conversion in-between, but yet again, it adds some extra overhead.
+
+Therefore, an external, native interoperation library is provided to convert between `java.util.concurrent.Flow.Publisher` and `io.reactivex.rxjava3.core.Flowable` as well as `java.util.concurrent.Flow.Processor` and `io.reactivex.rxjava3.processors.FlowableProcessor`.
+
+https://github.com/akarnokd/RxJavaJdk9Interop#rxjavajdk9interop
+
+:bulb: Conversion to other RxJava 3 reactive types are not supported and the user is expected to apply the appropriate RxJava 3 [conversion method](https://github.com/ReactiveX/RxJava#converting-to-the-desired-type).
+
+## Swing
+
+Since the Graphical User Interface library [Swing](https://docs.oracle.com/javase/8/docs/api/javax/swing/package-summary.html) is not part of the Android platform, the desktop users of the JDK have to resort to an external library to work with GUI components and their event sources:
+
+https://github.com/akarnokd/RxJavaSwing#rxjavaswing
+
+## Project Loom
+
+There is a project in the works at Oracle trying to solve the asynchronous programming problems in a different way than RxJava and **reactive programming** has been doing it for  more than a decade.
+
+[The idea](https://wiki.openjdk.java.net/display/loom/Main) is to have the user code appear to be imperative and blocking, but the JVM will make it so that actual, and resource-limited, native OS threads don't get blocked.
+
+:warning: Note that *Project Loom* is has currently incomplete and changing API surface. Newer preview versions may require rework in the respective user and interop implementations over and over.
+
+It could be years till the design and implementation of *Project Loom* becomes mainstream in the JDK, and perhaps even more time until Android picks it up. Therefore, to allow early experimentation, an external library is provided to allow working with generators written in an imperative and (virtually) blocking fashion:
+
+https://github.com/akarnokd/RxJavaFiberInterop#rxjavafiberinterop
+
+:bulb: Since Project Loom offers a transparent way of turning blocking operations (such as `CountDownLatch.await()`) into economic virtual thread suspensions, there is no need to provide any specific conversion method from RxJava 3 to *Project Loom*; executing any of the standard RxJava `blockingXXX` method in a virtual thread automatically benefits from this transparent suspension.
 
 # Miscellaneous
 
