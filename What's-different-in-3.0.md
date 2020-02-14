@@ -1314,7 +1314,7 @@ Maybe<Object> failed = Maybe.fromCompletionStage(
 
 ### mapOptional
 
-**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`,
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`<br>
 ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `ParallelFlowable`
 
 Transform the upstream item(s) into `java.util.Optional` instances, then emit the non-empty value, or if the `Optional` is empty, skip to the next upstream value.
@@ -1329,7 +1329,7 @@ Transform the upstream item(s) into `java.util.Optional` instances, then emit th
 - [`ParallelFlowable.mapOptional(Function, BiFunction)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.BiFunction-)
 - [`ParallelFlowable.mapOptional(Function, ParallelFailureHandling)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.parallel.ParallelFailureHandling-)
 
-### mapOptional example
+#### mapOptional example
 
 ```java
 Flowable.range(1, 10)
@@ -1343,6 +1343,33 @@ Flowable.range(1, 10)
 ```
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797), PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
+
+### collect with Collector
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`<br>
+![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `ParallelFlowable`
+
+Provides the ability to aggregate items of a `Flowable` or `Observable` with the help of Java 8's rich set of `Collector` implementations. See [`Collectors`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html) for its capabilities.
+
+:bulb: Because a sequence is assumed to be having zero to N items (possibly infinite), there is good reason to collect a `Maybe`, `Single` or `Completable`.
+
+- [`Flowable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#collect-java.util.stream.Collector-)
+- [`Observable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#collect-java.util.stream.Collector-)
+- [`ParallelFlowable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#collect-java.util.stream.Collector-)
+
+### collect example
+
+```java
+Single<List<Integer>> list = Flowable.range(1, 10)
+.collect(Collectors.toList());
+
+Flowable<List<Integr>> list2 = Flowable.range(1, 10)
+.parallel()
+.runOn(Schedulers.computation())
+.collect(Collectors.toList());
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797), PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
 
 ## API renames
 
