@@ -29,6 +29,11 @@
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
 - [Interoperation](#interoperation)
+  - [RxJava 1.x](#rxjava-1x)
+  - [RxJava 2.x](#rxjava-2x)
+  - [Java 9](#java-9)
+  - [Swing](#swing)
+  - [Project Loom](#project-loom)
 - [Miscellaneous](#miscellaneous)
 
 # Introduction
