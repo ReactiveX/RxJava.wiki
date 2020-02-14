@@ -1357,7 +1357,7 @@ Provides the ability to aggregate items of a `Flowable` or `Observable` with the
 - [`Observable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#collect-java.util.stream.Collector-)
 - [`ParallelFlowable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#collect-java.util.stream.Collector-)
 
-### collect example
+#### collect example
 
 ```java
 Single<List<Integer>> list = Flowable.range(1, 10)
@@ -1370,6 +1370,77 @@ Flowable<List<Integr>> list2 = Flowable.range(1, 10)
 ```
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797), PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
+
+### firstStage, singleStage, lastStage
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Expose the first, only or very last item of a `Flowable` or `Observable` as a `java.util.concurrent.CompletionStage`.
+
+:bulb: For `Maybe`, `Single` and `Completable`, the equivalent operator is called [`toCompletionStage`](#tocompletionstage).
+
+:bulb: Since a sequence can be empty, there are two variants to these methods: one that takes a default value for such an empty source and one that signals a `NoSuchElementException` via the returned `CompletionStage`. These latter methods have the [OrError](#firstorerror-singleorerror-lastorerror) in their method name.
+
+- [`Flowable.firstStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#firstStage-T-)
+- [`Flowable.singleStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#singleStage-T-)
+- [`Flowable.lastStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#lastStage-T-)
+- [`Observable.firstStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#firstStage-T-)
+- [`Observable.singleStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#singleStage-T-)
+- [`Observable.lastStage(T)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#lastStage-T-)
+
+#### stage examples
+
+```java
+// Signals 1
+CompletionStage<Integer> cs = Flowable.range(1, 10)
+    .firstStage(11);
+
+// Signals IndexOutOfBoundsException as the source has too many items
+CompletionStage<Integer> cs1 = Flowable.just(1, 2)
+    .singleStage(11);
+
+// Signals 11
+CompletionStage<Integer> cs2 = Observable.<Integer>empty()
+    .lastStage(11);
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+### firstOrErrorStage, singleOrErrorStage, lastOrErrorStage
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Expose the first, only or very last item of a `Flowable` or `Observable` as a `java.util.concurrent.CompletionStage`, or
+signal `NoSuchElementException` of the source sequence is empty..
+
+:bulb: For `Maybe`, `Single` and `Completable`, the equivalent operator is called [`toCompletionStage`](#tocompletionstage).
+
+:bulb: Since a sequence can be empty, there are two variants to these methods: one that takes a default value for such an empty source and one that signals a `NoSuchElementException` via the returned `CompletionStage`. The [former](#firststage-singlestage-laststage) do not have the `OrError` in their method name.
+
+- [`Flowable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#firstOrErrorStage-)
+- [`Flowable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#singleOrErrorStage-)
+- [`Flowable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#lastOrErrorStage-)
+- [`Observable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#firstOrErrorStage-)
+- [`Observable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#singleOrErrorStage-)
+- [`Observable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#lastOrErrorStage-)
+
+#### stage examples
+
+```java
+// Signals 1
+CompletionStage<Integer> cs = Flowable.range(1, 10)
+    .firstOrErrorStage();
+
+// Signals IndexOutOfBoundsException as the source has too many items
+CompletionStage<Integer> cs1 = Flowable.just(1, 2)
+    .singleOrErrorStage();
+
+// Signals NoSuchElementException
+CompletionStage<Integer> cs2 = Observable.<Integer>empty()
+    .lastOrErrorStage();
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
 
 ## API renames
 
