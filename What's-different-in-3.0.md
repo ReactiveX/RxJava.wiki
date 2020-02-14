@@ -1211,11 +1211,27 @@ Add various `concatEager` and `concatEagerDelayError` overloads across the react
 
 :information_source: **Further references:**  Issue [#6880](https://github.com/ReactiveX/RxJava/issues/6880), PR [#6899](https://github.com/ReactiveX/RxJava/pull/6899)
 
+### fromSupplier
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+With the new type [`io.reactivex.rxjava3.functions.Supplier`](#supplier) comes a new wrapper operator `fromSupplier` to complement `fromCallable` in all the reactive types.
+
+- [`Flowable.fromSupplier`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromSupplier-io.reactivex.rxjava3.functions.Supplier-)
+- [`Observable.fromSupplier`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromSupplier-io.reactivex.rxjava3.functions.Supplier-)
+- [`Maybe.fromSupplier`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromSupplier-io.reactivex.rxjava3.functions.Supplier-)
+- [`Single.fromSupplier`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#fromSupplier-io.reactivex.rxjava3.functions.Supplier-)
+- [`Completable.fromSupplier`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#fromSupplier-io.reactivex.rxjava3.functions.Supplier-)
+
+:information_source: **Further references:** PR [#6529](https://github.com/ReactiveX/RxJava/pull/6529)
+
 ## Java 8 additions
 
 Now that the API baseline is set to Java 8, RxJava can now support the new types of Java 8 directly, without the need of an external library (such as the [RxJavaJdk8Interop](https://github.com/akarnokd/RxJavaJdk8Interop#rxjavajdk8interop) library, now discontinued).
 
 :warning: Note that the Android [desugar](https://developer.android.com/studio/preview/features#j8-desugar) may not support all Java 8 APIs for all target possible Android API levels, however, their mere existence in the RxJava class files should not cause any trouble.
+
+### Java 8 functional interfaces
 
 ### fromOptional
 
@@ -1228,6 +1244,16 @@ Given an existing, constant reference of a `java.util.Optional`, turn it into a 
 - [`Flowable.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromOptional-java.util.Optional-)
 - [`Observable.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromOptional-java.util.Optional-)
 - [`Maybe.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromOptional-java.util.Optional-)
+
+#### fromOptional example
+
+```java
+Flowable<Integer> zero = Flowable.fromOptional(Optional.empty());
+
+Observable<Integer> one = Flowable.fromOptional(Optional.of(1));
+
+Maybe<Integer> maybe = Flowable.fromOptional(Optional.ofNullable(valueMaybeNull));
+```
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
 
@@ -1242,7 +1268,51 @@ Turns a `java.util.stream.Stream` into a `Flowable` or `Observable` and emits it
 - [`Flowable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromStream-java.util.stream.Stream-)
 - [`Observable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromStream-java.util.stream.Stream-)
 
+#### fromStream example
+
+```java
+Flowable<Integer> stream = Flowable.fromStream(IntStream.range(1, 10).boxed());
+
+Observable<Integer> stream2 = Observable.fromStream(list.stream());
+```
+
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+### fromCompletionStage
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+Wrap a `java.util.concurrent.CompletionStage` instance (such as `CompletableFuture`) into a reactive type and expose its single value or failure as the appropriate reactive signal.
+
+:bulb: A `CompletionStage` is like a hot source that is already executing or has already terminated, thus the wrapper is only there to observe the outcome, not to initiate the computation the stage represents.
+
+:warning: Note that the standard Java 8 `CompletionStage` interface doesn't support cancellation, thus cancelling the reactive flow will not stop the given `CompletionStage`.
+
+- [`Flowable.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
+- [`Observable.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
+- [`Maybe.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
+- [`Single.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
+- [`Completable.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
+
+#### fromCompletionStage example
+
+```java
+Flowable<Integer> someAsync = Flowable.fromCompletionStage(
+    operation.getAsync()
+);
+
+Obervable<Integer> otherAsync = Observable.fromCompletionStage(
+    CompletableFuture.completedFuture(1)
+);
+
+Maybe<Object> failed = Maybe.fromCompletionStage(
+    CompletableFurure.completedFuture(0)
+    .thenAccept(v -> { throw new RuntimeException(); })
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+
 
 ## API renames
 
