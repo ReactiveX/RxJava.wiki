@@ -1417,12 +1417,12 @@ signal `NoSuchElementException` of the source sequence is empty..
 
 :bulb: Since a sequence can be empty, there are two variants to these methods: one that takes a default value for such an empty source and one that signals a `NoSuchElementException` via the returned `CompletionStage`. The [former](#firststage-singlestage-laststage) do not have the `OrError` in their method name.
 
-- [`Flowable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#firstOrErrorStage-)
-- [`Flowable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#singleOrErrorStage-)
-- [`Flowable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#lastOrErrorStage-)
-- [`Observable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#firstOrErrorStage-)
-- [`Observable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#singleOrErrorStage-)
-- [`Observable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#lastOrErrorStage-)
+- [`Flowable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#firstOrErrorStage--)
+- [`Flowable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#singleOrErrorStage--)
+- [`Flowable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#lastOrErrorStage--)
+- [`Observable.firstStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#firstOrErrorStage--)
+- [`Observable.singleStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#singleOrErrorStage--)
+- [`Observable.lastStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#lastOrErrorStage--)
 
 #### stage examples
 
@@ -1441,6 +1441,69 @@ CompletionStage<Integer> cs2 = Observable.<Integer>empty()
 ```
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+### toCompletionStage
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+Expose the sigle value or termination of a `Maybe`, `Single` or `Completable` as a `java.util.concurrent.CompletionStage`.
+
+:bulb: The equivalent operators in `Flowable` and `Observable` are called [`firstStage`, `singleStage`, `lastStage`](#firststage-singlestage-laststage), [`firstOrErrorStage`, `singleOrErrorStage` and `lastOrErrorStage`](#firstorerrorstage-singleorerrorstage-lastorerrorstage).
+
+:bulb: The `Maybe` and `Completable` operators allow defining a default completion value in case the source turns out to be empty.
+
+- [`Maybe.toCompletionStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#toCompletionStage--)
+- [`Maybe.toCompletionStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#toCompletionStage-T-)
+- [`Single.toCompletionStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#toCompletionStage--)
+- [`Completable.toCompletionStage()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#toCompletionStage-T-)
+
+#### toCompletionStage example
+
+```java
+// Signals 1
+CompletionStage<Integer> cs = Maybe.just(1).toCompletionStage();
+
+// Signals NoSuchElementException
+CompletionStage<Integer> cs = Maybe.empty().toCompletionStage();
+
+// Signals 10
+CompletionStage<Integer> cs = Maybe.empty().toCompletionStage(10);
+
+// Signals 10
+CompletionStage<String> cs2 = Completable.empty().toCompletionStage(10);
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783)
+
+### blockingStream
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+Exposes a `Flowable` or an `Observable` as a blocking `java.util.stream.Stream`.
+
+:bulb: Streams are expected to have zero to N (possibly infinite) elements and thus there is no good reason to stream
+a `Maybe`, `Single` or `Completable`. Use the appropriate `blockingGet` and `blockingAwait` methods instead.
+
+:warning: Abandoning a `Stream` may cause leaks or computations running indefinitely. It is recommended one closes the `Stream` manually or via a the **try-with-resources** construct of Java 7+.
+
+- [`Flowable.blockingStream()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#blockingStream--)
+- [`Flowable.blockingStream(int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#blockingStream-int-)
+- [`Observable.blockingStream()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#blockingStream--)
+- [`Observable.blockingStream(int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#blockingStream-int-)
+
+### blockingStream example
+
+```java
+try (Stream stream = Flowable.range(1, 10)
+    .subscribeOn(Schedulers.computation())
+    .blockingStream()) {
+
+   stream.limit(5)
+   .forEach(System.out::println);
+}
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6779](https://github.com/ReactiveX/RxJava/pull/6779), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
 
 ## API renames
 
