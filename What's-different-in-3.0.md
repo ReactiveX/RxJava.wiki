@@ -45,7 +45,7 @@ Please read this guide to its full extent before posting any issue about "why X 
 
 With the release of RxJava 3.0.0, the previous version line, 2.2.x, is in maintenance mode. This means **only bugfixes** will be accepted and applied; **no new operators** or **documentation changes** will be accepted or applied.
 
-2.2.x will be supported until **February 28, 2021** after which all development on that branch will stop.
+:information_source: 2.x will be supported until **February 28, 2021** after which all development on that branch will stop.
 
 ## Maven coordinates
 
@@ -1212,6 +1212,37 @@ Add various `concatEager` and `concatEagerDelayError` overloads across the react
 :information_source: **Further references:**  Issue [#6880](https://github.com/ReactiveX/RxJava/issues/6880), PR [#6899](https://github.com/ReactiveX/RxJava/pull/6899)
 
 ## Java 8 additions
+
+Now that the API baseline is set to Java 8, RxJava can now support the new types of Java 8 directly, without the need of an external library (such as the [RxJavaJdk8Interop](https://github.com/akarnokd/RxJavaJdk8Interop#rxjavajdk8interop) library, now discontinued).
+
+:warning: Note that the Android [desugar](https://developer.android.com/studio/preview/features#j8-desugar) may not support all Java 8 APIs for all target possible Android API levels, however, their mere existence in the RxJava class files should not cause any trouble.
+
+### fromOptional
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Given an existing, constant reference of a `java.util.Optional`, turn it into a `Flowable`, `Observable` or `Maybe` source, emitting its value immediately or completing immediately.
+
+:bulb: There is no `Single` variant because it *has to be non-empty*. No `Completable` either because *it is always empty*.
+
+- [`Flowable.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromOptional-java.util.Optional-)
+- [`Observable.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromOptional-java.util.Optional-)
+- [`Maybe.fromOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#fromOptional-java.util.Optional-)
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
+
+### fromStream
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Turns a `java.util.stream.Stream` into a `Flowable` or `Observable` and emits its items to consumers.
+
+:bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is good way to expose it as `Maybe`, `Single` or `Completable`.
+
+- [`Flowable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromStream-java.util.stream.Stream-)
+- [`Observable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromStream-java.util.stream.Stream-)
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
 
 ## API renames
 
