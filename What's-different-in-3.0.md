@@ -1312,7 +1312,37 @@ Maybe<Object> failed = Maybe.fromCompletionStage(
 
 :information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797)
 
+### mapOptional
 
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`,
+![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `ParallelFlowable`
+
+Transform the upstream item(s) into `java.util.Optional` instances, then emit the non-empty value, or if the `Optional` is empty, skip to the next upstream value.
+
+:bulb: `Completable` has no items to map.
+
+- [`Flowable.mapOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-)
+- [`Observable.mapOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#mapOptional-io.reactivex.rxjava3.functions.Function-)
+- [`Maybe.mapOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#mapOptional-io.reactivex.rxjava3.functions.Function-)
+- [`Single.mapOptional`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#mapOptional-io.reactivex.rxjava3.functions.Function-)
+- [`ParallelFlowable.mapOptional(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-)
+- [`ParallelFlowable.mapOptional(Function, BiFunction)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.BiFunction-)
+- [`ParallelFlowable.mapOptional(Function, ParallelFailureHandling)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/parallel/ParallelFlowable.html#mapOptional-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.parallel.ParallelFailureHandling-)
+
+### mapOptional example
+
+```java
+Flowable.range(1, 10)
+.mapOptional(v -> v % 2 == 0 ? Optional.of(v) : Optional.empty());
+
+Flowable.range(1, 10)
+.parallel()
+.runOn(Schedulers.computation())
+.mapOptional(v -> v % 2 == 0 ? Optional.of(v) : Optional.empty());
+.sequential();
+```
+
+:information_source: **Further references:**  Issue [#6776](https://github.com/ReactiveX/RxJava/issues/6776), PR [#6775](https://github.com/ReactiveX/RxJava/pull/6775), PR [#6783](https://github.com/ReactiveX/RxJava/pull/6783), PR [#6797](https://github.com/ReactiveX/RxJava/pull/6797), PR [#6798](https://github.com/ReactiveX/RxJava/pull/6798)
 
 ## API renames
 
