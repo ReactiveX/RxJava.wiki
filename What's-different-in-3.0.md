@@ -40,7 +40,7 @@
 
 Welcome to the new major release of RxJava, a library for composing asynchronous and event-based programs using observable sequences for the Java VM.
 
-As with every such releases, there have been quite a lot of trivial and non-trivial changes, cleanups and improvements all across the codebase, which warrant some detailed and comprehensive explanations nonetheless.
+As with every such release, there have been quite a lot of trivial and non-trivial changes, cleanups and improvements all across the codebase, which warrant some detailed and comprehensive explanations nonetheless.
 
 With each major release, we take the liberty to introduce potential and actual binary and behavioral incompatible changes so that past mistakes can be corrected and technical debt can be repaid.
 
@@ -50,7 +50,7 @@ Please read this guide to its full extent before posting any issue about "why X 
 
 With the release of RxJava 3.0.0, the previous version line, 2.2.x, is in maintenance mode. This means **only bugfixes** will be accepted and applied; **no new operators** or **documentation changes** will be accepted or applied.
 
-:information_source: 2.x will be supported until **February 28, 2021** after which all development on that branch will stop.
+:information_source: 2.x will be supported until **February 28, 2021**, after which all development on that branch will stop.
 
 ## Maven coordinates
 
@@ -132,7 +132,7 @@ android {
 
 <a name="#desugar"><a href="#desugar">⚠️</a> **Note on the internal Java 8 support**
 
-Due to the state of the Android Desugar tooling, as of writing this page, internals of pre-existing, non Java 8-related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
+Due to the state of the Android Desugar tooling, as of writing this page, the internals of pre-existing, non-Java 8 related RxJava operators do not use Java 8 constructs or types. This allows using these "older" operators with Android API levels where the desugaring tool doesn't provide automatic Java 8 backports of various constructs.
 
 :information_source: **Further references:** Issue [#6695](https://github.com/ReactiveX/RxJava/issues/6695), PR [#6765](https://github.com/ReactiveX/RxJava/pull/6765), [other PRs](https://github.com/ReactiveX/RxJava/pulls?utf8=%E2%9C%93&q=label%3A%22Java+8%22+)
 
@@ -160,19 +160,19 @@ Internal| `io.reactivex.internal` | `io.reactivex.rxjava3.internal` |
 
 Due to naming matches, IDE's tend to import `java.util.Observable` instead of picking RxJava's `io.reactivex.rxjava3.core.Observable`. One can usually have the IDE ignore `java.util.Observable` and `java.util.Observer`, or otherwise, specify an explicit `import io.reactivex.rxjava3.core.Observable;` in the affected files.
 
-Also since RxJava 3 now requires a Java 8 runtime, the standard library functional interfaces, such as `java.util.function.Function`, may be picked instead of `io.reactivex.rxjava3.functions.Function`. IDEs tend to give a non-descriptive errors such as "Function can't be converted to Function", omitting the fact about the package differences.
+Also since RxJava 3 now requires a Java 8 runtime, the standard library functional interfaces, such as `java.util.function.Function`, may be picked instead of `io.reactivex.rxjava3.functions.Function`. IDEs tend to give non-descriptive errors such as "Function can't be converted to Function", omitting the fact about the package differences.
 
 :information_source: **Further references:** PR [#6621](https://github.com/ReactiveX/RxJava/pull/6621)
 
 # Behavior changes
 
-Sometimes, the design of components and operators turn out to be inadequate, too limited or wrong in some circumstances. Major releases such as this allows us to make the necessary changes that would have caused all sorts of problems in a patch release.
+Sometimes, the design of components and operators turn out to be inadequate, too limited or wrong in some circumstances. Major releases such as this allow us to make the necessary changes that would have caused all sorts of problems in a patch release.
 
 ## More undeliverable errors
 
-With RxJava 2.x, [the goal was set](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0#error-handling) to not let any errors slip away in case the sequence is no longer able to deliver them to the consumers for some reason. Despite our best efforts, errors still could have been lost in a various race conditions across many dozen operators.
+With RxJava 2.x, [the goal was set](https://github.com/ReactiveX/RxJava/wiki/What's-different-in-2.0#error-handling) to not let any errors slip away in case the sequence is no longer able to deliver them to the consumers for some reason. Despite our best efforts, errors still could have been lost in various race conditions across many dozen operators.
 
-Fixing this in a 2.x patch would have caused too much trouble, therefore, the fix was postponed to the, otherwise already considerably changing, 3.x release. Now, cancelling an operator that delays errors internally will signal those errors to the global error handler via `RxJavaPlugins.onError()`.
+Fixing this in a 2.x patch would have caused too much trouble, therefore, the fix was postponed to the, otherwise already considerably changing, 3.x release. Now, canceling an operator that delays errors internally will signal those errors to the global error handler via `RxJavaPlugins.onError()`.
 
 ### undeliverable-example
 
@@ -212,7 +212,7 @@ ts.cancel();
 
 The purpose of the connectable types (`ConnectableFlowable` and `ConnectableObservable`) is to allow one or more consumers to be prepared before the actual upstream gets streamed to them upon calling `connect()`. This worked correctly for the first time, but had some trouble if the upstream terminated instead of getting disconnected. In this terminating case, depending on whether the connectable was created with `replay()` or `publish()`, fresh consumers would either be unable to receive items from a new connection or would miss items altogether.
 
-With 3.x, connectables have to be reset explicitly when they terminate. This extra steps allows consumers to receive cached items or be prepared for a fresh connection.
+With 3.x, connectables have to be reset explicitly when they terminate. This extra step allows consumers to receive cached items or be prepared for a fresh connection.
 
 ### publish-reset example
 
@@ -342,7 +342,7 @@ ts.asssertValuesOnly(1);
 
 `MulticastProcessor` was designed to be processor that coordinates backpressure like the `Flowable.publish` operators do. It includes internal optimizations such as operator-fusion when subscribing it to the right kind of source.
 
-Since users can retain the reference to the processor itself, they could, in concept, call the `onXXX` methods and possibly cause trouble. Same is true for the `offer` method which, when called while the aforementioned fusion is taking place, lead to undefined behavior in 2.x.
+Since users can retain the reference to the processor itself, they could, in concept, call the `onXXX` methods and possibly cause trouble. The same is true for the `offer` method which, when called while the aforementioned fusion is taking place, leads to undefined behavior in 2.x.
 
 With 3.x, the `offer` method will throw an `IllegalStateException` and not disturb the internal state of the processor.
 
@@ -352,7 +352,7 @@ With 3.x, the `offer` method will throw an `IllegalStateException` and not distu
 
 The `groupBy` operator is one of the peculiar operators that signals reactive sources as its main output where consumers are expected to subscribe to these inner sources as well. Consequently, if the main sequence gets cancelled (i.e., the `Flowable<GroupedFlowable<T>>` itself), the consumers should still keep receiving items on their groups but no new groups should be created. The original source can then only be cancelled if all of such inner consumers have cancelled as well.
 
-However, in 2.x, there is nothing forcing the consumption of the inner sources and thus groups may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
+However, in 2.x, nothing is forcing the consumption of the inner sources and thus groups may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
 
 With 3.x, the behavior of `groupBy` has been changed so that when it emits a group, the downstream has to subscribe to it synchronously. Otherwise, the group is considered "abandoned" and terminated. This way, abandoned groups won't prevent the cancellation of the original source. If a late consumer still subscribes to the group, the item that triggered the group creation will be still available.
 
@@ -386,11 +386,11 @@ source.groupBy(v -> v)
 
 ## Backpressure in groupBy
 
-The `Flowable.groupBy` operator is even more peculiar in a way that it has to coordinate backpressure from the consumers of its inner group and request from its original `Flowable`. The complication is, such requests can lead to a creation of a new group, a new item for the group that itself requested or a new item for a completely different group altogether. Therefore, groups can affect each other's ability to receive items and can possibly hang the sequence, especially if some groups don't get to be consumed at all.
+The `Flowable.groupBy` operator is even more peculiar in a way that it has to coordinate backpressure from the consumers of its inner group and request from its original `Flowable`. The complication is, such requests can lead to a creation of a new group, a new item for the group that itself requested or a new item for a completely different group altogether. Therefore, groups can affect each other's ability to receive items and can hang the sequence, especially if some groups don't get to be consumed at all.
 
-This latter can happen when groups are merged together with `flatMap` where the number of individual groups is greater than the `flatMap`'s concurrency level (defaul 128) so fresh groups won't get subscribed to and old ones may not complete to make room. With `concatMap`, the same issue can manifest immediately.
+This latter can happen when groups are merged via `flatMap` where the number of individual groups is greater than the `flatMap`'s concurrency level (defaul 128) so fresh groups won't get subscribed to and old ones may not complete to make room. With `concatMap`, the same issue can manifest immediately.
 
-Since RxJava is non-blocking, such silent hangs are really difficult to detect and diagnose (i.e., no thread is apparently blocking in `groupBy` or `flatMap`). Therefore, 3.x changed the behavior of `groupBy` so that if the immediate downstream is unable to receive a new group, the sequence terminates with `MissingBackpressureException`:
+Since RxJava is non-blocking, such silent hangs are difficult to detect and diagnose (i.e., no thread is blocking in `groupBy` or `flatMap`). Therefore, 3.x changed the behavior of `groupBy` so that if the immediate downstream is unable to receive a new group, the sequence terminates with `MissingBackpressureException`:
 
 ### groupBy backpressure example
 
@@ -404,7 +404,7 @@ Flowable.range(1, 1000)
 
 The error message will also indicate the group index:
 
-> Unable to emit a new group (#16) due to lack of requests. Please make sure the downstream can always accept a new group as well as each group is consumed in order for the whole operator to be able to proceed.
+> Unable to emit a new group (#16) due to lack of requests. Please make sure the downstream can always accept a new group and each group is consumed for the whole operator to be able to proceed.
  
 Increasing the concurrency level to the right amount (or `Integer.MAX_VALUE` if the number of groups is not known upfront) should resolve the problem:
 
@@ -418,7 +418,7 @@ Increasing the concurrency level to the right amount (or `Integer.MAX_VALUE` if 
 
 Similar to [groupBy](#group-abandonment-in-groupby), the `window` operator emits inner reactive sequences that should still keep receiving items when the outer sequence is cancelled (i.e., working with only a limited set of windows). Similarly, when all window consumers cancel, the original source should be cancelled as well.
 
-However, in 2.x, there is nothing forcing the consumption of the inner sources and thus windows may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
+However, in 2.x, nothing is forcing the consumption of the inner sources and thus windows may be simply ignored altogether, preventing the cancellation of the original source and possibly leading to resource leaks.
 
 With 3.x, the behavior of all `window` operators has been changed so that when it emits a group, the downstream has to subscribe to it synchronously. Otherwise, the window is considered "abandoned" and terminated. This way, abandoned windows won't prevent the cancellation of the original source. If a late consumer still subscribes to the window, the item that triggered the window creation *may be* still available.
 
@@ -491,7 +491,7 @@ Some standard operators in 2.x throw `IndexOutOfBoundsException` when the respec
 
 ## From-callbacks upfront cancellation
 
-In 2.x, cancelling sequences created via `fromRunnable` and `fromAction` were inconsistent with other `fromX` sequences when the downstream cancelled/disposed the sequence immediately.
+In 2.x, canceling sequences created via `fromRunnable` and `fromAction` were inconsistent with other `fromX` sequences when the downstream cancelled/disposed the sequence immediately.
 
 In 3.x, such upfront cancellation will not execute the given callback.
 
@@ -510,21 +510,21 @@ verify(run, never()).run();
 
 ## Using cleanup order
 
-The operator `using` has an `eager` parameter to determine when the resource should be cleaned up: `true` means before-termination and `false` means after-termination. Unfortunately, this setting didn't affect the cleanup order upon donwstream cancellation and was always cleaning up the resource before cancelling the upstream.
+The operator `using` has an `eager` parameter to determine when the resource should be cleaned up: `true` means before-termination and `false` means after-termination. Unfortunately, this setting didn't affect the cleanup order upon donwstream cancellation and was always cleaning up the resource before canceling the upstream.
 
-In 3.x, the cleanup order is now consistent when the sequence terminates or gets cancelled: `true` means before-termination or before cancelling the upstream, `false` means after-termination or after cancelling the upstream.
+In 3.x, the cleanup order is now consistent when the sequence terminates or gets cancelled: `true` means before-termination or before canceling the upstream, `false` means after-termination or after canceling the upstream.
 
 :information_source: **Further references:** Issue [#6347](https://github.com/ReactiveX/RxJava/pull/6347), PR [#6534](https://github.com/ReactiveX/RxJava/pull/6534)
 
 # API changes
 
-A major release gives the opportunity to clean up and improve the API surface by adding, changing or removing elements all across. With 3.x, there are several of such changes that require some explanations.
+A major release allows cleaning up and improving the API surface by adding, changing or removing elements all across. With 3.x, there are several of such changes that require some explanations.
 
 ## Functional interfaces
 
-RxJava 2.x introduced a custom set of functional interfaces in `io.reactivex.functions` so that use of the library is possible with the same types on Java 6 and Java 8. A secondary reason for such custom types is that the standard Java 8 function types do not support throwing any checked exceptions, which in itself can result in some inconvenience when using RxJava operators.
+RxJava 2.x introduced a custom set of functional interfaces in `io.reactivex.functions` so that the use of the library is possible with the same types on Java 6 and Java 8. A secondary reason for such custom types is that the standard Java 8 function types do not support throwing any checked exceptions, which in itself can result in some inconvenience when using RxJava operators.
 
-Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible [desugaring](https://developer.android.com/studio/preview/features#j8-desugar)ing issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
+Despite RxJava 3 being based on Java 8, the issues with the standard Java 8 functional interfaces persist, now with possible [desugaring](https://developer.android.com/studio/preview/features#j8-desugar) issues on Android and their inability to throw checked exceptions. Therefore, 3.x kept the custom interfaces, but the `@FunctionalInterface` annotation has been applied to them (which is safe/ignored on Android).
 
 ```java
 @FunctionalInterface
@@ -599,11 +599,11 @@ interface Supplier<@NonNull R> {
 
 <a name="#supplier"><a href="#supplier">⚠️</a> **Note on running "Organize Imports" from the IDE**
 
-Due to naming matches, IDE's tend to import `java.util.function.Supplier` instead of picking RxJava's `io.reactivex.rxjava3.functions.Supplier`. Also IDEs tend to give a non-descriptive errors such as "Suppliercan't be converted to Supplier", omitting the fact about the package differences.
+Due to naming matches, IDE's tend to import `java.util.function.Supplier` instead of picking RxJava's `io.reactivex.rxjava3.functions.Supplier`. Also IDEs tend to give non-descriptive errors such as "Suppliercan't be converted to Supplier", omitting the fact about the package differences.
 
 <a name="#supplier"><a href="#supplier">⚠️</a> **Signature change**
 
-To comply with the support for wider throws functional interfaces, many operators used to take `java.util.concurrent.Callable` now take `io.reactivex.rxjava3.functions.Supplier` instead. If the operator was used with a lambda, only a recompilation is needed:
+To comply with the support for wider throws functional interfaces, many operators used to take `java.util.concurrent.Callable` now take `io.reactivex.rxjava3.functions.Supplier` instead. If the operator was used with a lambda, only recompilation is needed:
 
 ```java
 Flowable.defer(() -> Flowable.just(Math.random()));
@@ -1258,7 +1258,7 @@ Now that the API baseline is set to Java 8, RxJava can now support the new types
 
 ### Java 8 functional interfaces
 
-:warning: RxJava 3 doesn't support working with Java 8 functional interfaces directly because it prefers its own custom set of functional interfaces with wider range of platform support and exception handling.
+:warning: RxJava 3 doesn't support working with Java 8 functional interfaces directly because it prefers its own custom set of functional interfaces with a wider range of platform support and exception handling.
 
 However, Java 8 has language support for a relatively convenient way to convert a Java 8 functional interface to its RxJava 3 equivalent via method handles:
 
@@ -1275,7 +1275,7 @@ io.reactivex.rxjava3.functions.Function<Integer, Integer> f2 = f::apply;
 
 Unfortunately, the reverse direction is not possible because Java 8's functional interfaces do not allow throwing a checked exception.
 
-In general, the distinction between the two sets of interfaces shouldn't be a practical problem because, unlike Java 8's `java.util.Collectors`, there is no repository of pre-made functional interface implementations out there that would require more direct support from RxJava. 
+In general, the distinction between the two sets of interfaces shouldn't be a practical problem because unlike Java 8's `java.util.Collectors`, there is no repository of pre-made functional interface implementations out there that would require more direct support from RxJava. 
 
 ### fromOptional
 
@@ -1307,9 +1307,9 @@ Maybe<Integer> maybe = Flowable.fromOptional(Optional.ofNullable(valueMaybeNull)
 
 Turns a `java.util.stream.Stream` into a `Flowable` or `Observable` and emits its items to consumers.
 
-:bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is good way to expose it as `Maybe`, `Single` or `Completable`.
+:bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is a good way to expose it as `Maybe`, `Single` or `Completable`.
 
-:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is no way to optimize the interoperation with the primitive streams.
 
 - [`Flowable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromStream-java.util.stream.Stream-)
 - [`Observable.fromStream`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromStream-java.util.stream.Stream-)
@@ -1332,7 +1332,7 @@ Wrap a `java.util.concurrent.CompletionStage` instance (such as `CompletableFutu
 
 :bulb: A `CompletionStage` is like a hot source that is already executing or has already terminated, thus the wrapper is only there to observe the outcome, not to initiate the computation the stage represents.
 
-:warning: Note that the standard Java 8 `CompletionStage` interface doesn't support cancellation, thus cancelling the reactive flow will not stop the given `CompletionStage`.
+:warning: Note that the standard Java 8 `CompletionStage` interface doesn't support cancellation, thus canceling the reactive flow will not stop the given `CompletionStage`.
 
 - [`Flowable.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
 - [`Observable.fromCompletionStage`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#fromCompletionStage-java.util.concurrent.CompletionStage-)
@@ -1530,7 +1530,7 @@ Exposes a `Flowable` or an `Observable` as a blocking `java.util.stream.Stream`.
 :bulb: Streams are expected to have zero to N (possibly infinite) elements and thus there is no good reason to stream
 a `Maybe`, `Single` or `Completable`. Use the appropriate `blockingGet` and `blockingAwait` methods instead.
 
-:warning: Abandoning a `Stream` may cause leaks or computations running indefinitely. It is recommended one closes the `Stream` manually or via a the **try-with-resources** construct of Java 7+.
+:warning: Abandoning a `Stream` may cause leaks or computations running indefinitely. It is recommended one closes the `Stream` manually or via the **try-with-resources** construct of Java 7+.
 
 - [`Flowable.blockingStream()`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#blockingStream--)
 - [`Flowable.blockingStream(int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#blockingStream-int-)
@@ -1558,11 +1558,11 @@ try (Stream stream = Flowable.range(1, 10)
 
 Maps each upstream item to a `java.util.stream.Stream` and emits those inner items, in sequence, non-overlappingly to the downstream.
 
-:bulb: `flatMapStream` and `concatMapStream` are essentially the same operator because consuming a `Stream` is a sequential (and perhaps blocking) operation, thus there is no way two or more distinct `Stream`s could get interleaved.
+:bulb: `flatMapStream` and `concatMapStream` are essentially the same operators because consuming a `Stream` is a sequential (and perhaps blocking) operation, thus there is no way two or more distinct `Stream`s could get interleaved.
 
 :bulb: Since a `Stream` can be exposed as both backpressure-supporting `Flowable` or a backpressure-unsupporting `Observable`, the equivalent operators for `Maybe` and `Single` are called [`flattenStreamAsFlowable` and `flattenStreamAsObservable`](#flattenstreamasflowable-flattenstreamasobservable).
 
-:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is no way to optimize the interoperation with the primitive streams.
 
 - [`Flowable.concatMapStream(Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-)
 - [`Flowable.concatMapStream(Function, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatMapStream-io.reactivex.rxjava3.functions.Function-int-)
@@ -1598,9 +1598,9 @@ Maps success item into a `java.util.stream.Stream` and emits those inner items.
 
 :bulb: The equivalent operator is called [`flatMapStream`](#flatmapstream-concatmapstream) in `Flowable`, `Observable` and `ParallelFlowable`.
 
-:bulb: There is no `flattenStreamAs` in `Completable` because it is always empty and there is nothing to map.
+:bulb: There are no `flattenStreamAs` methods in `Completable` because it is always empty and has no item to map.
 
-:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is now way to optimize the interoperation with the primitive streams.
+:warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is no way to optimize the interoperation with the primitive streams.
 
 - [`Maybe.flattenStreamAsFlowable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#flattenStreamAsFlowable-io.reactivex.rxjava3.functions.Function-)
 - [`Maybe.flattenStreamAsObservable`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#flattenStreamAsObservable-io.reactivex.rxjava3.functions.Function-)
@@ -1815,7 +1815,7 @@ Using a better terminology instead: [`ignoreElement()`](http://reactivex.io/RxJa
 
 ### Completable.blockingGet()
 
-The behavior and signature was confusing (i.e., returning `null` or a `Throwable`). Use `blockingAwait()` instead.
+The behavior and signature were confusing (i.e., returning `null` or a `Throwable`). Use `blockingAwait()` instead.
 
 :information_source: **Further references:**  PR [#6517](https://github.com/ReactiveX/RxJava/pull/6517)
 
@@ -1883,7 +1883,7 @@ source.onErrorResumeNext(
 
 ### buffer with boundary supplier
 
-This operator did not see much use and have been removed from `Flowable` and `Observable`. It can be emulated with the plain [sourced versiong](http://reactivex.io/RxJava/2.x/javadoc/io/reactivex/Flowable.html#buffer-org.reactivestreams.Publisher-):
+This operator did not see much use and have been removed from `Flowable` and `Observable`. It can be emulated with the plain [sourced version](http://reactivex.io/RxJava/2.x/javadoc/io/reactivex/Flowable.html#buffer-org.reactivestreams.Publisher-):
 
 ```java
 source.buffer(Observable.defer(supplier).take(1).repeat())
@@ -1948,11 +1948,11 @@ https://github.com/akarnokd/RxJavaInterop#rxjavainterop
 
 ## RxJava 2.x
 
-Migration from 2.x to 3.x could also be cumbersome as well as difficult, because the 2.x line also amassed an ecosystem of tools and libraries of its own, which may take time to provide a native 3.x versions.
+Migration from 2.x to 3.x could also be cumbersome as well as difficult because the 2.x line also amassed an ecosystem of tools and libraries of its own, which may take time to provide a native 3.x versions.
 
 RxJava 3.x was structured, both in code and in Maven coordinates, to allow the existence of both 2.x and 3.x code side by side (or even have all 3 major versions at once).
 
-There is a limited interoperation between the `Flowable`s through the Reactive Streams `Publisher` interface (although not recommended due to extra overheads), however, there is no direct way for a 2.x `Observable` to talk to a 3.x `Observable` as they are completely separate types.
+There is limited interoperation between the `Flowable`s through the Reactive Streams `Publisher` interface (although not recommended due to extra overheads), however, there is no direct way for a 2.x `Observable` to talk to a 3.x `Observable` as they are completely separate types.
 
 To help with the situation, and also help with a gradual migration from 2.x to 3.x, an external interop library is provided:
 
@@ -1984,7 +1984,7 @@ There is a project in the works at Oracle trying to solve the asynchronous progr
 
 [The idea](https://wiki.openjdk.java.net/display/loom/Main) is to have the user code appear to be imperative and blocking, but the JVM will make it so that actual, and resource-limited, native OS threads don't get blocked.
 
-:warning: Note that *Project Loom* is currently incomplete and keeps changing its surface API from preview to preview. Every new preview versions may require rework in the respective user and interop implementations again and again.
+:warning: Note that *Project Loom* is currently incomplete and keeps changing its surface API from preview to preview. Every new preview version may require rework in the respective user and interop implementations again and again.
 
 It could be years till the design and implementation of *Project Loom* becomes mainstream in the JDK, and perhaps even more time until Android picks it up. Therefore, to allow early experimentation, an external library is provided to allow working with generators written in an imperative and (virtually) blocking fashion:
 
