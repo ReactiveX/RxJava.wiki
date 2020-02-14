@@ -1,6 +1,7 @@
 #### Table of contents
 
 - [Introduction](#introduction)
+  - [2.x now in maintenance mode](#2x-now-in-maintenance-mode)
   - [Maven coordinates](#maven-coordinates)
   - [Java 8](#java-8)
   - [Package structure](#package-structure)
@@ -39,6 +40,12 @@ As with every such releases, there have been quite a lot of trivial and non-triv
 With each major release, we take the liberty to introduce potential and actual binary and behavioral incompatible changes so that past mistakes can be corrected and technical debt can be repaid.
 
 Please read this guide to its full extent before posting any issue about "why X no longer compiles". Please also take note of sentences marked with :warning: indicating some migration pitfalls. Information about related discussions and the code changes themselves can be found in each section under the :information_source: **Further references:** marker.
+
+## 2.x now in maintenance mode
+
+With the release of RxJava 3.0.0, the previous version line, 2.2.x, is in maintenance mode. This means **only bugfixes** will be accepted and applied; **no new operators** or **documentation changes** will be accepted or applied.
+
+2.2.x will be supported until **February 28, 2021** after which all development on that branch will stop.
 
 ## Maven coordinates
 
