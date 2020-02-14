@@ -1129,6 +1129,29 @@ Added overloads for better continuation support between the reactive types.
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6885](https://github.com/ReactiveX/RxJava/pull/6885)
 
+### Completable.onErrorReturn
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+The operators `onErrorReturn` and `onErrorReturnItem` weres available everywhere else and are now added to `Completable`.
+
+- [`onErrorReturn`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#onErrorReturn-io.reactivex.rxjava3.functions.Function-)
+- [`onErrorReturnItem`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#onErrorReturnItem-T-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6886](https://github.com/ReactiveX/RxJava/pull/6886)
+
+### safeSubscribe
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+The method was already available in `Flowable` and `Observable`, now added to `Maybe`, `Single` and `Completable` for API consistency.
+
+- [`Maybe.safeSubscribe(MaybeObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#safeSubscribe-io.reactivex.rxjava3.core.MaybeObserver-)
+- [`Single.safeSubscribe(SingleObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#safeSubscribe-io.reactivex.rxjava3.core.SingleObserver-)
+- [`Completable.safeSubscribe(CompletableObserver)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#safeSubscribe-io.reactivex.rxjava3.core.CompletableObserver-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6887](https://github.com/ReactiveX/RxJava/pull/6887)
+
 ## Java 8 additions
 
 ## API renames
