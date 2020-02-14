@@ -27,6 +27,7 @@
   - [API renames](#api-renames)
   - [API signature changes](#api-signature-changes)
   - [API removals](#api-removals)
+- [Interoperation](#interoperation)
 - [Miscellaneous](#miscellaneous)
 
 # Introduction
@@ -1152,6 +1153,57 @@ The method was already available in `Flowable` and `Observable`, now added to `M
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6887](https://github.com/ReactiveX/RxJava/pull/6887)
 
+### Single.flatMap 
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Completable`
+
+Add two overloads of `flatMap` to `Single`: one to transform the success or error signals into a new `SingleSource`, one to combine the original success value with the success value of the inner sources:
+
+- [`flatMap(Function, Function)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#flatMap-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.Function-)
+- [`flatMap(Function, BiFunction)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#flatMap-io.reactivex.rxjava3.functions.Function-io.reactivex.rxjava3.functions.BiFunction-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6893](https://github.com/ReactiveX/RxJava/pull/6893)
+
+### concatEager and concatEagerDelayError
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) `Completable`
+
+Add various `concatEager` and `concatEagerDelayError` overloads across the reactive types.
+
+#### Flowable
+
+- [`concatEagerDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatEagerDelayError-java.lang.Iterable-)
+- [`concatEagerDelayError(Iterable, int, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatEagerDelayError-java.lang.Iterable-int-int-)
+- [`concatEagerDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatEagerDelayError-org.reactivestreams.Publisher-)
+- [`concatEagerDelayError(Publisher, int, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#concatEagerDelayError-org.reactivestreams.Publisher-int-int-)
+
+### Observable
+
+- [`concatEagerDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatEagerDelayError-java.lang.Iterable-)
+- [`concatEagerDelayError(Iterable, int, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatEagerDelayError-java.lang.Iterable-int-int-)
+- [`concatEagerDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatEagerDelayError-org.reactivestreams.Publisher-)
+- [`concatEagerDelayError(Publisher, int, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#concatEagerDelayError-org.reactivestreams.Publisher-int-int-)
+
+### Maybe
+
+- [`concatEager(Iterable, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEager-java.lang.Iterable-int-)
+- [`concatEager(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEager-org.reactivestreams.Publisher-int-)
+- [`concatEagerDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEagerDelayError-java.lang.Iterable-)
+- [`concatEagerDelayError(Iterable, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEagerDelayError-java.lang.Iterable-int-)
+- [`concatEagerDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEagerDelayError-org.reactivestreams.Publisher-)
+- [`concatEagerDelayError(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#concatEagerDelayError-org.reactivestreams.Publisher-int-)
+
+### Single
+
+- [`concatEager(Iterable, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEager-java.lang.Iterable-int-)
+- [`concatEager(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEager-org.reactivestreams.Publisher-int-)
+- [`concatEagerDelayError(Iterable)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEagerDelayError-java.lang.Iterable-)
+- [`concatEagerDelayError(Iterable, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEagerDelayError-java.lang.Iterable-int-)
+- [`concatEagerDelayError(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEagerDelayError-org.reactivestreams.Publisher-)
+- [`concatEagerDelayError(Publisher, int)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#concatEagerDelayError-org.reactivestreams.Publisher-int-)
+
+:information_source: **Further references:**  Issue [#6880](https://github.com/ReactiveX/RxJava/issues/6880), PR [#6899](https://github.com/ReactiveX/RxJava/pull/6899)
+
 ## Java 8 additions
 
 ## API renames
@@ -1462,6 +1514,8 @@ Flowable.fromFuture(future, 5, TimeUnit.SECONDS)
 This overload had no effect because there is no buffering happening inside the operator (unlike in the `Flowable` variant). Use the `Observable.concatMapIterable(Function)` overload instead.
 
 :information_source: **Further references:** Issue [#6828](https://github.com/ReactiveX/RxJava/issues/6828), PR [#6837](https://github.com/ReactiveX/RxJava/pull/6837)
+
+# Interoperation
 
 # Miscellaneous
 
