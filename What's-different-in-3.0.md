@@ -1059,6 +1059,76 @@ The delayError variants of the `concat` operator were missing across.
 
 :information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6881](https://github.com/ReactiveX/RxJava/pull/6881)
 
+### Single.mergeArray
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Completable`
+
+The operator was already available elsewhere, now added to `Single`.
+
+- [`mergeArray(SingleSource...)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#mergeArray-io.reactivex.rxjava3.core.SingleSource...-)
+- [`mergeArrayDelayError(SingleSource...)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#mergeArrayDelayError-io.reactivex.rxjava3.core.SingleSource...-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6882](https://github.com/ReactiveX/RxJava/pull/6882)
+
+### Completable.sequenceEqual
+
+**Available in:** ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Flowable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Observable`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Maybe`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) `Single`, ![image](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) `Completable`
+
+The operator was already available elsewhere, now added to `Completable`.
+
+- [`sequenceEqual`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#sequenceEqual-io.reactivex.rxjava3.core.CompletableSource-io.reactivex.rxjava3.core.CompletableSource-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6884](https://github.com/ReactiveX/RxJava/pull/6884)
+
+### startWith
+
+**Available in:**
+
+source \ other | F | O | M | S | C |
+--|--|--|--|--|--|
+Flowable | ![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) | ![absent](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)
+Observable | ![absent](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_off.png) | ![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)| ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)
+Maybe | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)
+Single | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png)
+Completable | ![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) | ![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![add](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_half.png) | ![present](https://raw.github.com/wiki/ReactiveX/RxJava/images/checkmark_on.png)
+
+Added overloads for better continuation support between the reactive types.
+
+### Flowable
+
+- [`startWith(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWith-io.reactivex.rxjava3.core.CompletableSource-)
+- [`startWith(SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWith-io.reactivex.rxjava3.core.SingleSource-)
+- [`startWith(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#startWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+### Observable
+
+- [`startWith(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWith-io.reactivex.rxjava3.core.MaybeSource-)
+- [`startWith(SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWith-io.reactivex.rxjava3.core.SingleSource-)
+- [`startWith(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#startWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+### Maybe
+
+- [`startWith(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#startWith-org.reactivestreams.Publisher-)
+- [`startWith(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#startWith-io.reactivex.rxjava3.core.ObservableSource-)
+- [`startWith(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#startWith-io.reactivex.rxjava3.core.MaybeSource-)
+- [`startWith(SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#startWith-io.reactivex.rxjava3.core.SingleSource-)
+- [`startWith(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Maybe.html#startWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+### Single
+
+- [`startWith(Publisher)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#startWith-org.reactivestreams.Publisher-)
+- [`startWith(ObservableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#startWith-io.reactivex.rxjava3.core.ObservableSource-)
+- [`startWith(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#startWith-io.reactivex.rxjava3.core.MaybeSource-)
+- [`startWith(SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#startWith-io.reactivex.rxjava3.core.SingleSource-)
+- [`startWith(CompletableSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Single.html#startWith-io.reactivex.rxjava3.core.CompletableSource-)
+
+### Completable
+
+- [`startWith(MaybeSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#startWith-io.reactivex.rxjava3.core.MaybeSource-)
+- [`startWith(SingleSource)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Completable.html#startWith-io.reactivex.rxjava3.core.SingleSource-)
+
+:information_source: **Further references:**  Issue [#6852](https://github.com/ReactiveX/RxJava/issues/6852), PR [#6885](https://github.com/ReactiveX/RxJava/pull/6885)
+
 ## Java 8 additions
 
 ## API renames
