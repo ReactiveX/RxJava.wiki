@@ -1984,7 +1984,7 @@ There is a project in the works at Oracle trying to solve the asynchronous progr
 
 [The idea](https://wiki.openjdk.java.net/display/loom/Main) is to have the user code appear to be imperative and blocking, but the JVM will make it so that actual, and resource-limited, native OS threads don't get blocked.
 
-:warning: Note that *Project Loom* is has currently incomplete and changing API surface. Newer preview versions may require rework in the respective user and interop implementations over and over.
+:warning: Note that *Project Loom* is currently incomplete and keeps changing its surface API from preview to preview. Every new preview versions may require rework in the respective user and interop implementations again and again.
 
 It could be years till the design and implementation of *Project Loom* becomes mainstream in the JDK, and perhaps even more time until Android picks it up. Therefore, to allow early experimentation, an external library is provided to allow working with generators written in an imperative and (virtually) blocking fashion:
 
