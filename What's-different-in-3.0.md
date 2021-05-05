@@ -1397,7 +1397,7 @@ Flowable.range(1, 10)
 
 Provides the ability to aggregate items of a `Flowable` or `Observable` with the help of Java 8's rich set of `Collector` implementations. See [`Collectors`](https://docs.oracle.com/javase/8/docs/api/java/util/stream/Collectors.html) for its capabilities.
 
-:bulb: Because a sequence is assumed to be having zero to N items (possibly infinite), there is good reason to collect a `Maybe`, `Single` or `Completable`.
+:bulb: Because a sequence is assumed to be having zero to N items (possibly infinite), there is no good reason to collect a `Maybe`, `Single` or `Completable`.
 
 - [`Flowable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Flowable.html#collect-java.util.stream.Collector-)
 - [`Observable.collect(Collector)`](http://reactivex.io/RxJava/3.x/javadoc/io/reactivex/rxjava3/core/Observable.html#collect-java.util.stream.Collector-)
