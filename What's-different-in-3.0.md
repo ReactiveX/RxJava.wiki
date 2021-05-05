@@ -1307,7 +1307,7 @@ Maybe<Integer> maybe = Flowable.fromOptional(Optional.ofNullable(valueMaybeNull)
 
 Turns a `java.util.stream.Stream` into a `Flowable` or `Observable` and emits its items to consumers.
 
-:bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is a good way to expose it as `Maybe`, `Single` or `Completable`.
+:bulb: Because `Stream` is assumed to be having zero to N items (possibly infinite), there is no good way to expose it as `Maybe`, `Single` or `Completable`.
 
 :warning: RxJava 3 doesn't accept the primitive `Stream` types (such as `IntStream` and `DoubleStream`). These streams have to be converted into their boxed variants via their `boxed()` method. Since RxJava uses reference types, there is no way to optimize the interoperation with the primitive streams.
 
