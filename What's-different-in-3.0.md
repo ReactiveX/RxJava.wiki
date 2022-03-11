@@ -587,7 +587,7 @@ static void Integer callFunction(
 
 ### Supplier
 
-RxJava 2.x already supported the standard `java.util.concurrent.Callable` whose `call` method is declared with `throws Exception` by default. Unfortunately, when our custom functional interfaces were [widened to `throws Throwable`](#widen-throws), it was impossible to widen `Callable` because no in Java, implementations can't widen the `throws` clause, only narrow or abandon it.
+RxJava 2.x already supported the standard `java.util.concurrent.Callable` whose `call` method is declared with `throws Exception` by default. Unfortunately, when our custom functional interfaces were [widened to `throws Throwable`](#widen-throws), it was impossible to widen `Callable` because in Java, implementations can't widen the `throws` clause, only narrow or abandon it.
 
 Therefore, 3.x introduces the `io.reactivex.rxjava3.functions.Supplier` interface that defines the widest `throws` possible:
 
